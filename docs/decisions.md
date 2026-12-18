@@ -411,6 +411,81 @@ Separate endpoint counts preserve the distinction between event starts and ends 
 
 ---
 
+### D028 — DBSCAN Parameter Sensitivity
+
+**Status:** Accepted
+
+DBSCAN was applied to the 41 high-concentration grid cells identified during spatial analysis. The Haversine distance metric was used with a minimum sample count of 2.
+
+Four distance radii were evaluated: 10 km, 15 km, 20 km, and 25 km.
+
+The analysis identified:
+- 10 km: 4 clusters, 12 clustered cells, 29 noise cells.
+- 15 km: 3 clusters, 14 clustered cells, 27 noise cells.
+- 20 km: 3 clusters, 15 clustered cells, 26 noise cells.
+- 25 km: 3 clusters, 16 clustered cells, 25 noise cells.
+
+The three-cluster structure remained consistent across the 15–25 km configurations. The 10 km configuration produced additional fragmentation.
+
+A 15 km radius with `min_samples = 2` was retained as the baseline exploratory configuration.
+
+**Limitations:** Clustering applies only to the selected high-concentration grid cells, not all individual GSM events. The results depend on the selected grid resolution, concentration threshold, distance radius, and minimum sample count. Noise cells should not be interpreted as areas without GSM events or coverage problems.
+
+---
+
+### D029 — Temporal Analysis of High-Concentration Areas
+
+**Status:** Accepted
+
+Temporal analysis was performed on the 41 high-concentration spatial grid cells identified during Step 15.
+
+The analysis used the engineered Parquet dataset and the same 0.1° grid boundaries and binning conventions established in Step 14.
+
+Start and end endpoint observations were aggregated separately by date and grid cell. The cells were also associated with the baseline DBSCAN assignments using a 15 km radius.
+
+Validation confirmed exact reconciliation:
+- Expected and aggregated start observations: 6,152,041.
+- Expected and aggregated end observations: 7,508,535.
+- Both reconciliation differences: zero.
+
+The analysis covered 334 observed dates between 1 March 2023 and 30 March 2024.
+
+March 2023 recorded the highest monthly endpoint activity (1,420,900 observations). The highest observed daily activity occurred on 21 March 2023 (67,255 observations).
+
+**Limitations:** These figures represent endpoint observations, not unique events or continuous measurements of network coverage. October and November 2023 are absent from the available observations. Missing observation periods must not be interpreted as zero activity or evidence of good coverage.
+
+---
+
+### D030 — Temporal Distribution by Hour, Weekday, and Spatial Cluster
+- Hourly and weekday patterns are based on event start timestamps.
+- Start and end endpoint observations are counted separately.
+- The 41 high-concentration cells are grouped using the 15 km DBSCAN assignments.
+- The 27 unclustered cells are retained as a separate noise group.
+- Cluster comparisons use within-cluster percentages.
+- Weekday totals are descriptive and must not be interpreted as normalized weekly activity because observed dates are uneven.
+
+---
+
+### D031 — Weekday Activity Anomaly Interpretation
+
+**Status:** Accepted
+
+**Context:** Observed-date-normalized temporal analysis identified substantially lower GSM event counts on Fridays and Saturdays.
+
+**Evidence:**
+- Friday averages 8,145 events per observed date, compared with 63,746 on Tuesday.
+- Saturday averages 22,596 events per observed date.
+- The anomaly is present across the complete dataset and the 41 high-concentration cells.
+- It persists across all observed months.
+- All 334 source files correspond to exactly one observed date, with one source file per date.
+- Full event and high-cell endpoint aggregation checks reconcile exactly.
+
+**Decision:** Treat the weekday variation as a recurring characteristic of the collected dataset. Do not interpret reduced event counts as evidence of improved GSM coverage or attribute the pattern to a specific operational cause without additional fleet, collection, or reporting metadata.
+
+**Consequences:** Weekday comparisons must account for observed-date counts. The dashboard and report should explicitly communicate this limitation.
+
+---
+
 ## Future Decisions
 
 The following topics will be documented when the corresponding stages are implemented:
