@@ -341,112 +341,85 @@ Step 9 reports numeric summaries and distributions without calling `EventValue` 
 
 ---
 
+## D025 – Geographic Grid Aggregation
+
+**Status:** Accepted
+
+**Decision:** Aggregate valid start and end coordinates independently into a regular 0.1-degree longitude/latitude grid for the initial geographic distribution analysis. Use the same geographic extent for both endpoint types.
+
+**Context:**
+
+The engineered dataset contains 12,710,547 valid start coordinates and 16,096,862 valid end coordinates. Plotting every coordinate individually would create substantial overplotting and unnecessary rendering cost.
+
+**Rationale:**
+
+Grid aggregation provides a reproducible summary of endpoint-observation density while keeping start and end distributions separate. A 0.1-degree grid provides a useful exploratory level of geographic detail for the initial overview.
+
+**Consequences:**
+
+- Aggregate coordinates in batches from the engineered Parquet dataset.
+- Treat the grid as angular, not equal-area; cell ground area varies with latitude.
+- Preserve the two valid start coordinates outside the selected map extent in the engineered data, while excluding them only from this specific map aggregation.
+- Interpret cell values as endpoint observations, not unique event counts.
+- Do not infer good GSM coverage from cells with low or zero event counts.
+
+---
+
+## D026 – High-Concentration Cell Identification
+
+**Status:** Accepted
+
+**Decision:** Use the 99th-percentile combined endpoint-observation count as an exploratory criterion for identifying high-concentration grid cells. Rank non-empty cells by the sum of their start- and end-coordinate observation counts and select the top 1% (rounded up) for focused visualization.
+
+**Context:**
+
+The 0.1-degree grid contains 4,034 non-empty cells. The 99th-percentile threshold is 168,110.62, identifying 41 cells. These cells contain 13,660,576 combined endpoint observations, approximately 47.4% of the 28,807,407 endpoint observations represented in the grid.
+
+**Rationale:**
+
+A percentile-based exploratory threshold highlights the most concentrated cells without requiring an arbitrary fixed event-count threshold.
+
+**Consequences:**
+
+- Refer to the selected cells as *high-concentration cells*, not statistically significant or confirmed GSM coverage hotspots.
+- Report the threshold and number of selected cells alongside visualizations.
+- Treat the combined count as endpoint observations; an event can contribute both a start and an end observation.
+- Do not interpret high counts as proof of poor coverage because fleet exposure and observation frequency also affect event density.
+
+---
+
+## D027 – Start/End Coordinate Comparison
+
+**Status:** Accepted
+
+**Decision:** Compare start- and end-coordinate observation counts separately within the high-concentration grid cells. Use a shared logarithmic color scale for the two maps and report the end-minus-start difference and end-to-start ratio for ranked cells.
+
+**Context:**
+
+All ten highest-ranked cells have more end-coordinate observations than start-coordinate observations. In the highest-ranked cell, centered at longitude 3.05° and latitude 36.75°, there are 817,692 start observations and 965,223 end observations, a difference of 147,531 and an end-to-start ratio of approximately 1.180.
+
+**Rationale:**
+
+Separate endpoint counts preserve the distinction between event starts and ends and reveal spatial differences that would be hidden by a combined count alone. A shared color scale supports visual comparison.
+
+**Consequences:**
+
+- Retain separate start and end counts in aggregated tables and maps.
+- Treat differences as descriptive spatial distributions, not directional movement or vehicle trajectories.
+- Do not infer a causal network effect from endpoint-count differences.
+- Preserve the limitation that device identifiers and continuous trajectories are unavailable.
+
+---
+
 ## Future Decisions
 
 The following topics will be documented when the corresponding stages are implemented:
 
 - Timestamp edge cases beyond the observed formats and midnight transitions.
 - GPS anomaly rules beyond range validation.
-- Spatial aggregation method and H3 resolution.
 - Temporal aggregation intervals.
 - Event persistence classification.
 - Dashboard architecture and visualization selection.
 - Predictive model selection and evaluation.
 - Anomaly detection methodology.
 - Data sparsity and uncertainty communication.
-
-
-## D016 – Coordinate Eligibility by Analysis
-
-**Status:** Accepted
-
-**Decision:** Apply coordinate eligibility rules according to the analytical task rather than deleting all records with incomplete coordinates.
-
-**Context:** Step 11 found 12,710,154 records with both endpoints valid (78.8773%), 393 with only a valid start, 3,386,708 with only a valid end, and 16,580 with neither endpoint valid.
-
-**Rationale:** Records with one valid endpoint remain useful for endpoint-specific or temporal analysis. Origin-destination analysis requires both endpoints.
-
-**Consequences:** Use both-valid records for analyses requiring a start/end pair; use the relevant valid endpoint for endpoint-specific analysis; retain all records for temporal analysis. Identical endpoints must not be interpreted as proof of a stationary device.
-
----
-
-## D017 – EventValue Numeric Normalization and Semantics
-
-**Status:** Accepted
-
-**Decision:** Use `EventValueNumeric` for numeric summaries and frequency analysis. Continue to describe it as a numeric event value rather than confirmed signal strength until its unit and meaning are established by authoritative metadata.
-
-**Context:** The normalized analysis found 16,113,728 valid numeric values, 107 missing or invalid values, and 30 distinct values from 0 to 29. Textual representations such as `29.0` and `29.00` are consolidated into one numeric category.
-
-**Rationale:** Numeric normalization avoids splitting equivalent values because of formatting differences. The observed range is consistent with the challenge context but does not independently prove the variable's unit.
-
-**Consequences:** Use `eda_event_value_frequency_normalized.csv` as the authoritative EDA frequency table. Preserve the semantic caution recorded in D015.
-
----
-
-## D018 – Temporal Gaps and Observed-Date Aggregation
-
-**Status:** Accepted
-
-**Decision:** Distinguish dates with recorded events from dates absent in the available reporting history. Do not interpret missing dates or months as zero GSM degradation or healthy coverage.
-
-**Context:** All 16,113,835 start timestamps are valid, but the observed date range (2023-03-01 through 2024-03-30) contains reporting gaps. The daily aggregation contains 334 observed dates.
-
-**Rationale:** The event dataset does not independently provide continuous fleet traversal or observation exposure.
-
-**Consequences:** Temporal summaries describe recorded events. The existing rolling average is a seven-observed-day rolling mean, not necessarily a seven-calendar-day rolling mean. Any future calendar reindexing must label inserted zero counts as no recorded events, not no degradation.
-
----
-
-## D019 – Preserve Duration Outliers
-
-**Status:** Accepted
-
-**Decision:** Retain valid long-duration records and report statistical outliers without automatically deleting or correcting them.
-
-**Context:** Step 10 found 1,281,647 IQR outlier records, 51 durations above 24 hours, and 14 durations above 7 days. No malformed duration values were found among the parsed records.
-
-**Rationale:** Statistical extremeness does not establish data error. Durations may legitimately exceed 24 hours because `TotalDuration` represents elapsed time.
-
-**Consequences:** Keep duration values unchanged, expose quality flags, and investigate extreme cases only with domain evidence. Use the documented duration categories and the regenerated category table for reporting.
-
----
-
-### D020 — Derived Temporal Features
-
-**Decision:** Generate calendar-based temporal features from `EventStartTimestamp`, including event date, year, month, day, hour, weekday, weekday name, and weekend indicator.
-
-**Rationale:** These features support temporal aggregation, visualization, and subsequent analysis without repeatedly parsing the original timestamps.
-
-### D021 — Duration Categories
-
-**Decision:** Categorize valid non-negative durations using the following intervals:
-
-- Under 1 minute
-- 1–5 minutes
-- 5–15 minutes
-- 15–60 minutes
-- 1–24 hours
-- Over 24 hours
-
-Invalid durations and negative timestamp intervals remain unclassified.
-
-**Rationale:** Duration categories make event-duration distributions easier to interpret while preserving the original duration values.
-
-### D022 — Endpoint Separation
-
-**Decision:** Calculate the Haversine distance between valid start and end coordinates and store it as `EndpointSeparationKm`.
-
-**Rationale:** This provides a geographic separation measure for events with two valid endpoints. It must not be interpreted as actual vehicle travel distance or reconstructed device movement.
-
-### D023 — Preserve Extreme Spatial Separations
-
-**Decision:** Retain all calculated endpoint separations, including extreme values, in the engineered dataset.
-
-**Rationale:** The two largest observed spatial anomalies require further investigation. Both records pass basic coordinate-range validation, but their geographic separation is unusually large. They will be flagged for analytical review rather than automatically removed.
-
-### D024 — Feature Engineering Validation
-
-**Decision:** Validate all derived features against their source columns and formulas before accepting the engineered dataset.
-
-**Result:** All 16,113,835 records passed the implemented validation checks with zero temporal, duration-category, or coordinate-availability mismatches. All 12,710,154 valid endpoint pairs had finite calculated separation values.
