@@ -321,6 +321,26 @@ Cleaning produces a normalized analytical table with derived, non-destructive qu
 
 ---
 
+## D015 – Interpretation of EventValue
+
+**Status:** Accepted
+
+**Decision:** Treat `EventValue` as a numeric, discrete observed value with range 0-29 in this stage of analysis. Do not assign it a confirmed unit or label such as signal-strength percentage without separate metadata or specification evidence.
+
+**Context:**
+
+Detailed EDA found 16,113,728 numeric records, 107 missing records, 30 distinct integer values, and a maximum of 29. The project context describes events occurring when GSM signal falls below 30%, but the available schema and project documentation do not explicitly define `EventValue` as signal strength.
+
+**Rationale:**
+
+The observed scale is consistent with the challenge threshold, but consistency alone does not prove an exact unit or semantic definition.
+
+**Consequences:**
+
+Step 9 reports numeric summaries and distributions without calling `EventValue` signal strength. Future spatial or predictive stages may use its numeric role only when the unit is confirmed.
+
+---
+
 ## Future Decisions
 
 The following topics will be documented when the corresponding stages are implemented:
