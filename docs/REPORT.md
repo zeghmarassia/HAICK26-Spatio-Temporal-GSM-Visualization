@@ -242,90 +242,60 @@ These checks will be performed before finalizing the cleaning strategy.
 
 ## 7. Exploratory Data Analysis
 
-### 7.1 Event Distribution Analysis
+### 7.1 Event Distribution by Source File
 
-**Objective:** Measure how cleaned event records are distributed across source Parquet files and identify unusually sparse or dense files.
+**Objective:** Examine how the 16,113,835 event records are distributed across the 334 source files.
 
-**Methodology:** PyArrow read the row count metadata for every cleaned Parquet file. The analysis used the 334 file-level counts only, avoiding loading event-level records or coordinates into memory.
+**Methodology:** The cleaned Parquet dataset was scanned in batches, aggregating record counts by `source_file`. No event-level records were removed for this analysis.
 
 **Findings:**
 
 | Metric | Result |
 |---|---:|
 | Source files | 334 |
-| Cleaned records | 16,113,835 |
-| Mean records per file | 48,245.01 |
-| Median records per file | 60,395.50 |
-| Minimum records per file | 14 |
-| Maximum records per file | 76,364 |
-| Standard deviation | 24,602.47 |
-| Robust low threshold | 21,950.94 |
-| Robust high threshold | 98,840.06 |
-| Robust unusually low files | 78 |
-| Robust unusually high files | 0 |
-| 1.5 IQR outlier files | 0 |
+| Total records | 16,113,835 |
+| Highest file count | 76,364 |
+| Second-highest file count | 76,033 |
+| Third-highest file count | 73,956 |
 
-The lowest counts occur in files with 14, 37, 49, 58, 79, and 128 records. The median is higher than the mean, indicating that sparse files pull the mean downward.
+The highest counts were observed in March 2023 and February–March 2024 source files. The file-level distribution is also saved in `data/processed/eda_event_counts_by_source.csv`.
 
-Under the median/MAD robust rule, 78 files are below 21,950.94 events and none exceed 98,840.06. In contrast, the standard 1.5 IQR rule identifies no outliers. This difference demonstrates that a file-count threshold is method-dependent and should not be treated as evidence of corruption.
+**Interpretation and limitations:** File-level event counts describe the volume of records in each source file. They do not establish network quality, geographical coverage, or data corruption. Low counts may reflect reporting or extraction coverage. The analysis does not interpret a low-count file as evidence of good GSM coverage.
 
-**Interpretation:**
-
-Most source files contain tens of thousands of events, while a smaller subset contains very few records. This may reflect source extraction coverage or file partitioning rather than network behavior. File counts alone cannot establish whether an area has good or poor GSM coverage.
-
-**Limitations:**
-
-The cleaned Parquet names are the only source-file identifiers available. The outlier labels are descriptive robust-statistical classifications, not evidence of corrupt or invalid files.
-
-The aggregate figures are stored in:
-
+Figures:
 - `figures/eda_event_counts_lowest_highest.png`
 - `figures/eda_event_count_histogram.png`
 - `figures/eda_event_count_boxplot.png`
 
-### 7.2 Event Descriptions and Values Analysis
+### 7.2 Event Descriptions, Values, and Types
 
-**Objective:** Analyze event categories and determine the completeness and distribution of `EventValue`, while treating `EventType` coverage cautiously.
+**Objective:** Examine the observed event description, the distribution of numeric `EventValue`, and the limited availability of `EventType`.
 
-**Methodology:** PyArrow and Pandas read only `EventDescription` and `EventValue` from cleaned Parquet batches. Event descriptions and integer value frequencies were aggregated exactly. Quartiles were derived from the exact frequency distribution. `EventType` was investigated from the two original raw Parquet files that contain the column.
+**Methodology:** The cleaned Parquet files were scanned in batches. `EventValueNumeric` was used for the authoritative numeric distribution so that textual representations such as `29.0` and `29.00` are treated as the same numeric value. `EventType` was counted where present.
 
 **Findings:**
 
 | Metric | Result |
 |---|---:|
-| Distinct EventDescription values | 1 |
+| Total records | 16,113,835 |
+| Distinct event descriptions | 1 |
 | `Signal GSM < 30%` records | 16,113,835 |
-| Numeric EventValue records | 16,113,728 |
-| Missing EventValue records | 107 |
-| Missing EventValue percentage | 0.000664% |
+| Valid numeric EventValue records | 16,113,728 |
+| Missing or invalid numeric EventValue | 107 |
 | Distinct numeric EventValue values | 30 |
-| EventValue minimum | 0 |
-| EventValue maximum | 29 |
-| EventValue mean | 26.426870 |
-| EventValue sample standard deviation | 3.650639 |
-| EventValue Q1 | 26 |
-| EventValue median | 28 |
-| EventValue Q3 | 29 |
+| Numeric range | 0–29 |
+| Most frequent value | 29 (5,102,262; 31.6641%) |
+| Second most frequent value | 28 (3,291,485; 20.4266%) |
 
-The most frequent EventValue is 29 at 5,102,262 records (31.664069%), followed by 28 at 3,291,485 records (20.426589%).
+The next most frequent values are 27 (2,253,345; 13.9840%), 26 (1,547,352; 9.6027%), and 25 (1,066,239; 6.6170%). The normalized frequency table is stored in `data/processed/eda_event_value_frequency_normalized.csv`.
 
-Only `00143.parquet` and `00306.parquet` contain `EventType`. Together they contain 126,735 records. Every record has `EventType = Detail`; no missing value is observed in those files. The cleaned unified schema does not contain `EventType`, and the two files do not represent all 334 source partitions.
+`EventType` is present in only 126,735 records from two source files. The only observed value is `Detail`. Its absence from the other files is a schema variation and must not be treated as missing data in those files.
 
-In the two raw files, the only description/type pair is `Signal GSM < 30%` / `Detail`, covering all 126,735 records.
+**Interpretation:** `EventDescription` has no category variation in this dataset. `EventValue` is a discrete numeric variable with 30 observed values. Although the challenge context describes events triggered below a 30% GSM signal threshold, the available schema does not independently establish the unit or exact physical meaning of `EventValue`. In accordance with decision D015, this report therefore calls it a numeric event value and does not label it confirmed signal strength.
 
-**Interpretation:**
+**Limitations:** Missing numeric values are excluded from the value-frequency percentages. `EventType` coverage is limited to two files and cannot be generalized to all source records.
 
-`EventDescription` has no category variation in the cleaned dataset. `EventValue` is numeric and discrete on a 0-29 scale, with higher values occurring more frequently. The challenge context indicates event-triggered GSM degradation below 30%, but no separate metadata defines the unit or physical meaning of `EventValue`. It is therefore reported as a numeric event value, not confirmed as signal strength.
-
-**Limitations:**
-
-- The `EventDescription` analysis covers only the observed cleaned records.
-- The data does not establish a missing or abnormal category for the 332 files without `EventType`.
-- 107 missing EventValue records are excluded from numeric statistics.
-- EventValue-versus-description comparisons are not meaningful because only one description exists.
-
-The aggregate figures are stored in:
-
+Figures:
 - `figures/eda_event_description_frequency.png`
 - `figures/eda_event_description_percentage.png`
 - `figures/eda_event_value_frequency.png`
@@ -333,9 +303,9 @@ The aggregate figures are stored in:
 
 ### 7.3 Event Duration Analysis
 
-**Objective:** Analyze cleaned elapsed durations, duration categories, extreme values, and consistency with event timestamps.
+**Objective:** Describe elapsed event durations, their distribution, and the consistency checks performed against event timestamps.
 
-**Methodology:** The cleaned `DurationSeconds` field was aggregated in 250,000-row Parquet batches. Missing and malformed durations remained separate. Percentiles and IQR fences were calculated from exact duration frequencies. Timestamp consistency used the existing start/end timestamp fields and a 1-second comparison tolerance.
+**Methodology:** `DurationSeconds` was analyzed from cleaned Parquet data in batches. Missing values were excluded from duration statistics. Percentiles and IQR outliers were calculated from valid duration observations. Durations were categorized using the boundaries implemented in the Kaggle EDA cell.
 
 **Findings:**
 
@@ -343,71 +313,107 @@ The aggregate figures are stored in:
 |---|---:|
 | Total records | 16,113,835 |
 | Valid durations | 16,113,728 |
-| Missing durations | 107 |
+| Missing or invalid durations | 107 |
 | Malformed durations | 0 |
-| Minimum | 0 seconds |
-| Maximum | 2,757,028 seconds |
+| Negative timestamp intervals | 3 |
+| Duration mismatches (pipeline flag) | 0 |
 | Mean | 211.813 seconds |
 | Median | 110 seconds |
-| Sample standard deviation | 1,442.534 seconds |
+| Standard deviation | 1,442.534 seconds |
+| Minimum | 0 seconds |
 | Q1 | 44 seconds |
 | Q3 | 254 seconds |
-| IQR | 210 seconds |
-| Lower 1.5-IQR fence | -271 seconds |
-| Upper 1.5-IQR fence | 569 seconds |
 | P90 | 498 seconds |
 | P95 | 727 seconds |
 | P99 | 1,410 seconds |
+| Maximum | 2,757,028 seconds |
 | IQR outlier records | 1,281,647 |
-| IQR outlier percentage | 7.953758% |
 | Durations above 24 hours | 51 |
 | Durations above 7 days | 14 |
-| Valid start timestamps | 16,113,835 |
-| Valid end timestamps | 16,113,729 |
-| Missing start timestamps | 0 |
-| Missing end timestamps | 106 |
-| Valid timestamp pairs | 16,113,729 |
-| Negative timestamp intervals | 3 |
-| Missing-duration exclusions | 107 |
-| Duration comparisons performed | 16,113,725 |
-| Matching duration comparisons | 16,113,725 |
-| Duration mismatches at 1-second tolerance | 0 |
 
-The maximum duration is 765 hours 50 minutes 28 seconds.
+The notebook output displayed `duration_comparable` in scientific notation (`1.611372e+07`), which does not expose the exact integer. The exact count should be taken from `eda_duration_summary.csv`; it is intentionally not reproduced here. The negative interval count is reported separately.
 
-| Duration category | Records | Percentage |
-|---|---:|---:|
-| Less than 1 minute | 4,887,408 | 30.330709% |
-| 1-5 minutes | 7,900,703 | 49.030882% |
-| 5-30 minutes | 3,248,855 | 20.162032% |
-| 30 minutes-1 hour | 70,211 | 0.435722% |
-| 1-6 hours | 6,438 | 0.039954% |
-| 6-24 hours | 62 | 0.000385% |
-| More than 24 hours | 51 | 0.000317% |
+The duration categories used by the regenerated analysis are: under 1 minute; 1–5 minutes; 5–15 minutes; 15–60 minutes; 1–24 hours; and over 24 hours. Their exact counts and percentages are available in `data/processed/eda_duration_categories.csv`.
 
-The category counts sum to all 16,113,728 valid durations.
+**Interpretation:** The median duration is 110 seconds, while the mean is higher at approximately 211.8 seconds, indicating a right-skewed distribution. IQR outliers are statistical flags, not proof of erroneous records. The 51 events exceeding 24 hours and the 14 exceeding 7 days are retained and should not be removed without domain evidence.
 
-**Interpretation:**
+The timestamp comparison reports zero mismatches under the pipeline's one-second tolerance. Three negative timestamp intervals are flagged separately; they should not be silently repaired. The missing-duration records are excluded from duration statistics.
 
-Most durations are short: 79.361591% are less than 5 minutes. The median is 110 seconds, while the mean is 211.813 seconds because of the right-skewed tail. With Q1 44 seconds and Q3 254 seconds, the IQR is 210 seconds and the 1.5-IQR upper fence is 569 seconds. The rule identifies 1,281,647 records above this fence. These are statistical outliers, not automatically erroneous records. The 51 durations above 24 hours and 14 above 7 days require further domain review.
+**Limitations:** The output summary's scientific notation obscures the exact number of comparable records. Consult the saved CSV before publishing that count. The regenerated category boundaries differ from those in the earlier draft of this report; use the new category CSV rather than the old category table.
 
-No negative duration values are present. All 16,113,725 performed duration comparisons agree within one second. This result does not cover 107 missing-duration records or 3 negative timestamp intervals. The 106 missing-end-timestamp records overlap entirely with missing-duration records: they are not an additional independent exclusion. The 3 negative intervals are reported separately and excluded from duration comparisons.
-
-**Limitations:**
-
-- 107 missing durations are excluded from duration statistics and mismatch comparisons.
-- The 106 missing-end-timestamp records are entirely within the missing-duration set.
-- The IQR upper fence is strongly affected by the concentration of short durations.
-- Only one EventDescription exists, so duration comparison by description cannot reveal category differences.
-- Timestamp mismatches are assessed only under the documented 1-second tolerance.
-
-The aggregate figures are stored in:
-
+Figures:
 - `figures/eda_duration_histogram.png`
 - `figures/eda_duration_log_histogram.png`
 - `figures/eda_duration_boxplot.png`
 - `figures/eda_duration_categories.png`
 - `figures/eda_duration_by_description.png`
+
+### 7.4 Coordinate Completeness and Quality
+
+**Objective:** Quantify the availability and validity of start and end coordinates, and determine which records are eligible for analyses requiring both endpoints.
+
+**Findings:**
+
+| Coordinate category | Records | Percentage |
+|---|---:|---:|
+| Both coordinates valid | 12,710,154 | 78.8773% |
+| Start only valid | 393 | 0.0024% |
+| End only valid | 3,386,708 | 21.0174% |
+| Neither coordinate valid | 16,580 | 0.1029% |
+
+Individual coordinate quality:
+
+| Coordinate | Missing | Malformed | Out of range | Valid |
+|---|---:|---:|---:|---:|
+| Start | 3,403,186 | 102 | 0 | 12,710,547 |
+| End | 16,862 | 111 | 0 | 16,096,862 |
+
+There are 461,753 records with identical valid start and end coordinates (2.8656% of all records).
+
+**Interpretation:** Analyses requiring both endpoints can use at most 12,710,154 records under the current validity rules. Endpoint-specific analyses may use records with a valid endpoint even when the other endpoint is unavailable. Temporal analyses should retain records regardless of coordinate completeness. Identical endpoints do not establish that a device was stationary or that a coordinate is erroneous.
+
+**Limitations:** Coordinate validity here means successful parsing and compliance with global longitude/latitude ranges. It does not independently verify GPS accuracy or geographic plausibility within the operating region.
+
+Figures:
+- `figures/eda_coordinate_completeness_categories.png`
+- `figures/eda_coordinate_validity.png`
+- `figures/eda_coordinate_completeness_by_description.png`
+- `figures/eda_identical_coordinates.png`
+- `figures/eda_coordinate_missingness.png`
+
+### 7.5 Temporal Distribution
+
+**Objective:** Describe when recorded events occur and assess the completeness of event start timestamps.
+
+**Findings:**
+
+| Metric | Result |
+|---|---:|
+| Total records | 16,113,835 |
+| Valid start timestamps | 16,113,835 (100%) |
+| Missing or invalid start timestamps | 0 |
+| First event | 2023-03-01 00:00:06 |
+| Last event | 2024-03-30 23:58:48 |
+| Dates represented in daily aggregation | 334 |
+| Mean events per represented date | 48,245 |
+| Median events per represented date | 60,395.5 |
+| Minimum events on a represented date | 14 |
+| Maximum events on a represented date | 76,364 |
+
+The yearly totals are 11,391,318 events in 2023 and 4,722,517 in 2024. Monthly totals are available in `data/processed/temporal_by_month.csv`. The month table contains gaps in the reporting sequence (including October and November 2023); these gaps must not be interpreted as zero events or good coverage.
+
+By hour, the largest recorded counts occur from 09:00 to 11:00, with the maximum at 11:00 (1,829,450 events). Counts are lower overnight. The weekday distribution is uneven, with Friday substantially lower than the other weekdays. These differences may reflect the observation and reporting process and should not be interpreted as direct evidence of network behavior.
+
+**Rolling mean note:** The daily table contains 334 observed dates. The generated rolling average was calculated over successive rows in that observed-date table, not necessarily over seven consecutive calendar days. It must therefore be described as a seven-observed-day rolling mean, not a seven-calendar-day rolling mean.
+
+**Limitations:** The dataset has temporal reporting gaps and does not provide independent fleet-traversal or exposure information. Event counts describe recorded events only. They do not establish continuous coverage quality or event rates per vehicle, route, or population.
+
+Figures:
+- `figures/eda_temporal_yearly.png`
+- `figures/eda_temporal_monthly.png`
+- `figures/eda_temporal_weekday.png`
+- `figures/eda_temporal_hourly.png`
+- `figures/eda_temporal_daily.png`
 
 ## 8. Data Cleaning and Feature Engineering
 
@@ -431,9 +437,11 @@ The cleaning strategy is conservative and non-destructive. Original values remai
 Rules and rationale are documented as [D014 in the decisions log](decisions.md).
 
 
-*To be completed.*
+The Kaggle-compatible cleaning pipeline has been executed over all 334 source CSV files in 100,000-row chunks. It generated 334 raw Parquet files and 334 cleaned Parquet files, preserving all 16,113,835 records. The cleaned dataset includes parsed start/end timestamps, elapsed duration in seconds, numeric EventValue, parsed longitude/latitude fields, coordinate-validity flags, coordinate-completeness categories, and duration/timestamp consistency flags. Original source fields are retained for traceability.
 
-This section will explain the cleaning rules, timestamp construction, duration processing, coordinate extraction, and engineered analytical features.
+This implementation is the current executable cleaning workflow. It should not be represented as an exact reproduction of an earlier cleaning script unless that script is recovered and compared directly.
+
+Feature engineering beyond these cleaning and parsing fields is the next implementation stage.
 
 ## 9. Spatial and Temporal Analysis
 
@@ -455,7 +463,7 @@ This section will present the dashboard architecture, main components, interacti
 
 ## 12. Limitations and Interpretation
 
-The analysis is based on event-triggered telemetry rather than continuous GSM measurements.
+The analysis is based on event-triggered telemetry rather than continuous GSM measurements. `EventValue` is treated as a numeric event value; its unit and exact physical meaning have not been independently confirmed (see decision D015).
 
 Therefore, the results describe observed signal degradation events, not complete GSM coverage across all geographical areas.
 

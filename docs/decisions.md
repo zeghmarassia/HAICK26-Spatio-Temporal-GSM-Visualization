@@ -354,3 +354,58 @@ The following topics will be documented when the corresponding stages are implem
 - Predictive model selection and evaluation.
 - Anomaly detection methodology.
 - Data sparsity and uncertainty communication.
+
+
+## D016 – Coordinate Eligibility by Analysis
+
+**Status:** Accepted
+
+**Decision:** Apply coordinate eligibility rules according to the analytical task rather than deleting all records with incomplete coordinates.
+
+**Context:** Step 11 found 12,710,154 records with both endpoints valid (78.8773%), 393 with only a valid start, 3,386,708 with only a valid end, and 16,580 with neither endpoint valid.
+
+**Rationale:** Records with one valid endpoint remain useful for endpoint-specific or temporal analysis. Origin-destination analysis requires both endpoints.
+
+**Consequences:** Use both-valid records for analyses requiring a start/end pair; use the relevant valid endpoint for endpoint-specific analysis; retain all records for temporal analysis. Identical endpoints must not be interpreted as proof of a stationary device.
+
+---
+
+## D017 – EventValue Numeric Normalization and Semantics
+
+**Status:** Accepted
+
+**Decision:** Use `EventValueNumeric` for numeric summaries and frequency analysis. Continue to describe it as a numeric event value rather than confirmed signal strength until its unit and meaning are established by authoritative metadata.
+
+**Context:** The normalized analysis found 16,113,728 valid numeric values, 107 missing or invalid values, and 30 distinct values from 0 to 29. Textual representations such as `29.0` and `29.00` are consolidated into one numeric category.
+
+**Rationale:** Numeric normalization avoids splitting equivalent values because of formatting differences. The observed range is consistent with the challenge context but does not independently prove the variable's unit.
+
+**Consequences:** Use `eda_event_value_frequency_normalized.csv` as the authoritative EDA frequency table. Preserve the semantic caution recorded in D015.
+
+---
+
+## D018 – Temporal Gaps and Observed-Date Aggregation
+
+**Status:** Accepted
+
+**Decision:** Distinguish dates with recorded events from dates absent in the available reporting history. Do not interpret missing dates or months as zero GSM degradation or healthy coverage.
+
+**Context:** All 16,113,835 start timestamps are valid, but the observed date range (2023-03-01 through 2024-03-30) contains reporting gaps. The daily aggregation contains 334 observed dates.
+
+**Rationale:** The event dataset does not independently provide continuous fleet traversal or observation exposure.
+
+**Consequences:** Temporal summaries describe recorded events. The existing rolling average is a seven-observed-day rolling mean, not necessarily a seven-calendar-day rolling mean. Any future calendar reindexing must label inserted zero counts as no recorded events, not no degradation.
+
+---
+
+## D019 – Preserve Duration Outliers
+
+**Status:** Accepted
+
+**Decision:** Retain valid long-duration records and report statistical outliers without automatically deleting or correcting them.
+
+**Context:** Step 10 found 1,281,647 IQR outlier records, 51 durations above 24 hours, and 14 durations above 7 days. No malformed duration values were found among the parsed records.
+
+**Rationale:** Statistical extremeness does not establish data error. Durations may legitimately exceed 24 hours because `TotalDuration` represents elapsed time.
+
+**Consequences:** Keep duration values unchanged, expose quality flags, and investigate extreme cases only with domain evidence. Use the documented duration categories and the regenerated category table for reporting.
