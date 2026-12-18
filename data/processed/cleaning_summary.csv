@@ -1,0 +1,2 @@
+source_files,input_rows,output_rows,missing_start_coordinates,missing_end_coordinates,invalid_start_timestamps,invalid_end_timestamps,negative_intervals,duration_missing,duration_malformed,duration_mismatch,exact_duplicates
+334,16113835,16113835,3403288,16973,0,106,3,107,0,0,884

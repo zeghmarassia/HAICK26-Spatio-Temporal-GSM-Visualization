@@ -1,0 +1,32 @@
+Category,Metric,Value,Unit,Source,Interpretation
+Dataset,Total events,16113835.0,records,Step 12/22 aggregate reconciliation,All event records are represented in the observed-date daily totals.
+Dataset,Source files,334.0,files,Step 22 source-file/date mapping,334 source files map to 334 observed dates in these outputs.
+Dataset,Observed dates,334.0,dates,Step 21 observed-date inventory,Observed dates range from 2023-03-01 through 2024-03-30.
+Data quality,Valid start timestamps,16113835.0,records,temporal_quality_summary.csv,All records have a valid start timestamp.
+Data quality,Records with both valid endpoints,12710154.0,records,coordinate_completeness.csv,Partial-coordinate records remain available for temporal analysis.
+Data quality,Missing start coordinates,3403186.0,records,coordinate_quality.csv,Missingness is distinct from malformed and out-of-range coordinates.
+Data quality,Missing end coordinates,16862.0,records,coordinate_quality.csv,Missingness is distinct from malformed and out-of-range coordinates.
+Data quality,Identical valid endpoints,461753.0,records,Step 11 result preserved in docs/REPORT.md,Identical endpoints do not prove that a device was stationary.
+Duration,Mean duration,211.813,seconds,Step 10 saved notebook result; documented in docs/REPORT.md,Carried forward from the saved Step 10 result; not recomputed by Step 23.
+Duration,Median duration,110.0,seconds,Step 10 saved notebook result; documented in docs/REPORT.md,Carried forward from the saved Step 10 result; not recomputed by Step 23.
+Duration,Durations exceeding 24 hours,51.0,records,Step 10 saved notebook result; documented in docs/REPORT.md,Carried forward from the saved Step 10 result; not recomputed by Step 23.
+Spatial,Grid resolution,0.1,degrees,Step 14 spatial grid,Angular grid cells are not equal-area.
+Spatial,Non-empty grid cells,4034.0,cells,spatial_event_density_grid.csv,Cells containing at least one endpoint observation.
+Spatial,Selected high-concentration cells,41.0,cells,spatial_high_concentration_cells.csv,Selected using the documented top-1% combined endpoint threshold.
+Spatial,Endpoint observations in selected cells,13660576.0,observations,spatial_high_concentration_cells.csv,Combined start and end endpoint observations in the 41 selected cells.
+Spatial,Total endpoint observations in grid,28807407.0,observations,spatial_event_density_grid.csv,Combined endpoint observations represented in the analyzed grid.
+Clustering,Baseline DBSCAN radius,15.0,km,spatial_dbscan_sensitivity_comparison.csv,Exploratory baseline radius; min_samples is 2.
+Clustering,DBSCAN clusters,3.0,clusters,spatial_dbscan_cell_assignments.csv,Clusters among the preselected high-concentration cells.
+Clustering,Clustered cells,14.0,cells,spatial_dbscan_cell_assignments.csv,Cells assigned to one of the baseline DBSCAN clusters.
+Clustering,Noise cells,27.0,cells,spatial_dbscan_cell_assignments.csv,"Noise cells are unclustered, not evidence of no events or good coverage."
+Temporal,High-cell start endpoints,6152041.0,observations,Steps 19–22 endpoint reconciliation,Reconciled total across the 41 selected cells.
+Temporal,High-cell end endpoints,7508535.0,observations,Steps 19–22 endpoint reconciliation,Reconciled total across the 41 selected cells.
+Temporal,Peak normalized hour,11.0,hour,spatial_temporal_hourly_normalized.csv,Highest average endpoint activity per observed date.
+Temporal,Peak normalized hourly average,4332.47006,endpoint observations per date,spatial_temporal_hourly_normalized.csv,Combined start and end endpoint observations across the 41 selected cells.
+Weekday anomaly,Tuesday average events,63745.702128,events per observed date,spatial_temporal_weekday_all_vs_high_cells.csv,Largest all-event weekday mean among the observed dates.
+Weekday anomaly,Friday average events,8144.625,events per observed date,spatial_temporal_weekday_all_vs_high_cells.csv,Descriptive average; it does not explain the reason for the difference.
+Weekday anomaly,Saturday average events,22596.326531,events per observed date,spatial_temporal_weekday_all_vs_high_cells.csv,Descriptive average; it does not explain the reason for the difference.
+Weekday anomaly,Friday observed dates,48.0,dates,spatial_temporal_weekday_all_vs_high_cells.csv,Denominator used for the observed-date weekday average.
+Weekday anomaly,Saturday observed dates,49.0,dates,spatial_temporal_weekday_all_vs_high_cells.csv,Denominator used for the observed-date weekday average.
+Weekday anomaly,Friday reduction versus Tuesday,87.22,percent,Calculated from observed-date weekday means,Descriptive comparison only; no causal explanation is established.
+Weekday anomaly,Saturday reduction versus Tuesday,64.55,percent,Calculated from observed-date weekday means,Descriptive comparison only; no causal explanation is established.

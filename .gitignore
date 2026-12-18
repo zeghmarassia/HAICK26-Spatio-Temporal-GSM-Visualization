@@ -1,0 +1,22 @@
+# Data
+data/raw/
+data/interim/
+data/processed/cleaned_parquet/
+data/processed/engineered_parquet/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.pem
+kaggle.json
+
+# Temporary files
+*.log

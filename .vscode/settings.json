@@ -1,0 +1,9 @@
+{
+    "python-envs.defaultEnvManager": "ms-python.python:venv",
+    "chat.tools.terminal.autoApprove": {
+        "/^python -c \"import pyarrow\\.dataset as ds; d=ds\\.dataset\\('data/processed/cleaned_parquet',format='parquet'\\); print\\(d\\.schema\\.names\\); print\\(\\{'rows':d\\.count_rows\\(\\),'files':len\\(d\\.files\\)\\}\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

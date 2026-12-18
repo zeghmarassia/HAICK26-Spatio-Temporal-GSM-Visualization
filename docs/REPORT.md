@@ -279,9 +279,9 @@ The cleaned Parquet names are the only source-file identifiers available. The ou
 
 The aggregate figures are stored in:
 
-- `figures/eda_event_counts_lowest_highest.png`
-- `figures/eda_event_count_histogram.png`
-- `figures/eda_event_count_boxplot.png`
+- `docs/figures/eda_event_counts_lowest_highest.png`
+- `docs/figures/eda_event_count_histogram.png`
+- `docs/figures/eda_event_count_boxplot.png`
 
 ### 7.2 Event Descriptions and Values Analysis
 
@@ -326,10 +326,10 @@ In the two raw files, the only description/type pair is `Signal GSM < 30%` / `De
 
 The aggregate figures are stored in:
 
-- `figures/eda_event_description_frequency.png`
-- `figures/eda_event_description_percentage.png`
-- `figures/eda_event_value_frequency.png`
-- `figures/eda_event_value_percentage.png`
+- `docs/figures/eda_event_description_frequency.png`
+- `docs/figures/eda_event_description_percentage.png`
+- `docs/figures/eda_event_value_frequency.png`
+- `docs/figures/eda_event_value_percentage.png`
 
 ### 7.3 Event Duration Analysis
 
@@ -403,11 +403,60 @@ No negative duration values are present. All 16,113,725 performed duration compa
 
 The aggregate figures are stored in:
 
-- `figures/eda_duration_histogram.png`
-- `figures/eda_duration_log_histogram.png`
-- `figures/eda_duration_boxplot.png`
-- `figures/eda_duration_categories.png`
-- `figures/eda_duration_by_description.png`
+- `docs/figures/eda_duration_histogram.png`
+- `docs/figures/eda_duration_log_histogram.png`
+- `docs/figures/eda_duration_boxplot.png`
+- `docs/figures/eda_duration_categories.png`
+- `docs/figures/eda_duration_by_description.png`
+
+### 7.4 Coordinate Completeness (Step 11)
+
+Coordinate completeness was calculated in 250,000-row batches from the cleaned Parquet data. Partial-coordinate records were retained and assigned to mutually exclusive completeness categories.
+
+| Category | Records | Percentage |
+|---|---:|---:|
+| Both coordinates valid | 12,710,154 | 78.877% |
+| Start only valid | 393 | 0.002% |
+| End only valid | 3,386,708 | 21.017% |
+| Neither coordinate valid | 16,580 | 0.103% |
+
+| Coordinate | Missing | Malformed | Out of range | Valid |
+|---|---:|---:|---:|---:|
+| Start | 3,403,186 | 102 | 0 | 12,710,547 |
+| End | 16,862 | 111 | 0 | 16,096,862 |
+
+There are 461,753 events with identical valid start and end coordinates. This is an endpoint equality count only; it does not establish that a device was stationary. The coordinate-quality counts reconcile to all 16,113,835 records.
+
+**Outputs:** `docs/tables/coordinate_completeness.csv`, `docs/tables/coordinate_quality.csv`, and `docs/tables/coordinate_completeness_by_description.csv`; figures are stored in `docs/figures/eda_coordinate_*.png`.
+
+### 7.5 Temporal Distribution (Step 12)
+
+Event start timestamps were aggregated in 250,000-row batches. All 16,113,835 timestamps were valid, spanning 1 March 2023 00:00:06 through 30 March 2024 23:58:48 across 334 observed dates. Daily, monthly, yearly, weekday, and hourly totals each reconcile to the full record count.
+
+The observed-date range does not imply continuous coverage. October and November 2023 have no records in this dataset; their absence is not evidence of zero GSM events or good coverage.
+
+| Year | Events |
+|---|---:|
+| 2023 | 11,391,318 |
+| 2024 | 4,722,517 |
+
+| Weekday | Events |
+|---|---:|
+| Monday | 2,877,344 |
+| Tuesday | 2,996,048 |
+| Wednesday | 2,911,922 |
+| Thursday | 2,919,079 |
+| Friday | 390,942 |
+| Saturday | 1,107,220 |
+| Sunday | 2,911,280 |
+
+Weekday totals are descriptive counts, not normalized by the number of observed dates. The lower Friday and Saturday counts must not be interpreted as better coverage or attributed to a cause. The daily chart's rolling mean uses seven successive observed-date rows; missing calendar dates are not imputed.
+
+**Outputs:** six temporal summary CSVs are stored in `docs/tables/temporal_*.csv`; five figures are stored in `docs/figures/eda_temporal_*.png`.
+
+### 7.6 EDA Artifact Inventory (Step 13)
+
+The EDA inventory found 22 `eda_*.png` figures and nine coordinate/temporal summary CSV tables in the local documentation folders at this stage. This is an EDA-only inventory, not the later project-wide Step 23 artifact inventory.
 
 ## 8. Data Cleaning and Feature Engineering
 
@@ -431,9 +480,37 @@ The cleaning strategy is conservative and non-destructive. Original values remai
 Rules and rationale are documented as [D014 in the decisions log](decisions.md).
 
 
-*To be completed.*
+### 8.2 Feature Engineering
 
-This section will explain the cleaning rules, timestamp construction, duration processing, coordinate extraction, and engineered analytical features.
+The cleaned Parquet files were processed independently in batches of 100,000 rows. The implementation is in `src/03_feature_engineering.py`; it reads from `data/processed/cleaned_parquet/` and writes the engineered files and a processing manifest to `data/processed/engineered_parquet/`.
+
+The 12 added features are:
+
+- `EventDate`, `EventYear`, `EventMonth`, `EventDay`, `EventHour`, `EventWeekday`, and `EventWeekdayName`, derived from the valid event start timestamp.
+- `IsWeekend`, defined by the implementation as Saturday or Sunday.
+- `DurationCategory`, using the intervals `<1 minute`, `1-5 minutes`, `5-15 minutes`, `15-60 minutes`, `1-<24 hours`, and `24 hours or more` (the last category retains the original label `Over 24 hours`). Missing or malformed durations and negative timestamp intervals remain unclassified. Long durations are retained; they are not removed as outliers.
+- `StartPointAvailable` and `EndPointAvailable`, derived independently from the cleaned coordinate-validity flags.
+- `EndpointSeparationKm`, calculated with the haversine formula from the event's explicit start and end longitude/latitude pairs. It remains missing unless both endpoints are valid.
+
+The feature engineering does not reconstruct device trajectories or interpret identical endpoints as evidence of stationary devices. Events with partial coordinates remain in the output and retain their temporal features. The duration-category label `Over 24 hours` includes values at the 24-hour boundary, following the original half-open bin definition.
+
+### 8.3 Feature Engineering Validation
+
+Validation reconciled the engineered outputs against the cleaned inputs:
+
+| Metric | Result |
+|---|---:|
+| Input Parquet files | 334 |
+| Engineered Parquet files | 334 |
+| Input and output records | 16,113,835 |
+| Valid start points | 12,710,547 |
+| Valid end points | 16,096,862 |
+| Records with both endpoints valid | 12,710,154 |
+| Non-missing endpoint separations | 12,710,154 |
+| Classified durations | 16,113,725 |
+| Failed files | 0 |
+
+All 12 features are present in every engineered file, original columns are preserved, and the per-file manifest reports 334 successful files. The 107 missing durations and 3 negative timestamp intervals are not assigned duration categories.
 
 ## 9. Spatial and Temporal Analysis
 
@@ -467,8 +544,8 @@ These patterns describe where recorded event endpoints occur. They cannot indepe
 
 **Outputs:**
 
-- `figures/spatial_event_density_start_end.png`
-- `tables/spatial_event_density_grid.csv`
+- `docs/figures/spatial_event_density_start_end.png`
+- `docs/tables/spatial_event_density_grid.csv`
 
 ### 9.2 High-Concentration Cell Identification (Step 15)
 
@@ -495,9 +572,9 @@ The 99th-percentile rule is an exploratory ranking method, not a statistical sig
 
 **Outputs:**
 
-- `figures/spatial_top_20_concentration_cells.png`
-- `tables/spatial_top_concentration_cells.csv`
-- `tables/spatial_high_concentration_cells.csv`
+- `docs/figures/spatial_top_20_concentration_cells.png`
+- `docs/tables/spatial_top_concentration_cells.csv`
+- `docs/tables/spatial_high_concentration_cells.csv`
 
 ### 9.3 High-Concentration Map and Start/End Comparison (Step 16)
 
@@ -524,12 +601,120 @@ It does not establish a direction of travel, vehicle movement, or a causal netwo
 
 **Outputs:**
 
-- `figures/spatial_high_concentration_map.png`
-- `tables/spatial_start_end_comparison.csv`
+- `docs/figures/spatial_high_concentration_map.png`
+- `docs/tables/spatial_start_end_comparison.csv`
 
-### 9.4 Temporal Analysis
+### 9.4 DBSCAN Baseline (Step 17)
 
-Temporal distribution analysis and further temporal aggregation, recurrence analysis, and comparisons across observation periods will be documented in this section after the corresponding results are incorporated into the current report.
+DBSCAN was applied to the centers of the 41 high-concentration grid cells, not to individual events. The haversine metric used latitude/longitude coordinates converted to radians, an Earth radius of 6,371.0088 km, `eps = 15 km`, and `min_samples = 2`.
+
+| Metric | Result |
+|---|---:|
+| High-concentration cells | 41 |
+| Clusters | 3 |
+| Cells assigned to clusters | 14 |
+| Noise cells | 27 |
+
+Noise cells are unclustered cells under this configuration; they are not evidence of no GSM events or good coverage. Cluster membership describes spatial proximity between aggregated cells and does not reconstruct device trajectories.
+
+**Outputs:** `docs/tables/spatial_dbscan_cell_assignments.csv`, `docs/tables/spatial_dbscan_cluster_summary.csv`, and `docs/figures/spatial_dbscan_clusters.png`.
+
+### 9.5 DBSCAN Parameter Sensitivity (Step 18)
+
+The minimum sample count was held at 2 while the distance radius varied from 10 km to 25 km.
+
+| Radius | Clusters | Clustered cells | Noise cells |
+|---:|---:|---:|---:|
+| 10 km | 4 | 12 | 29 |
+| 15 km | 3 | 14 | 27 |
+| 20 km | 3 | 15 | 26 |
+| 25 km | 3 | 16 | 25 |
+
+The three-cluster structure remains consistent from 15 km through 25 km; the 10 km configuration is more fragmented. This is a sensitivity check on the selected high-concentration cells and depends on the grid resolution, cell-selection threshold, distance radius, and minimum sample count. It is not a statistical test of coverage.
+
+**Outputs:** comparison, cluster-summary, and per-cell assignment tables are stored in `docs/tables/spatial_dbscan_sensitivity_*.csv`; the four-configuration figure is `docs/figures/spatial_dbscan_sensitivity.png`.
+
+### 9.6 Temporal Analysis
+
+Steps 19–22 were implemented in `src/05_temporal_analysis.py` and run over the
+334 engineered Parquet files in 100,000-row batches. The analysis uses the
+existing 0.1-degree grid and the 41 high-concentration cells. It does not load
+the full dataset into memory.
+
+#### Steps 19–20: Endpoint activity
+
+Daily, monthly, hourly, and weekday summaries compare start and end endpoint
+observations in the high-concentration cells. Cluster-level outputs use the
+15 km DBSCAN assignments. Step 19's cluster-specific daily and monthly tables
+exclude noise cells; hourly and weekday cluster tables retain them under the
+explicit label **Noise / isolated cells**, not as evidence of absent events or
+good coverage.
+
+The endpoint totals reconcile to the independently generated high-cell table:
+
+| Endpoint | High-cell observations |
+|---|---:|
+| Start | 6,152,041 |
+| End | 7,508,535 |
+
+#### Step 21: Observed-date normalization
+
+The normalized tables divide hourly totals by all 334 observed dates and
+weekday totals by the number of dates actually observed for that weekday.
+Weekday-hour values use the same observed-date exposure by weekday. These are
+observed-date averages; missing dates are not imputed as zero.
+
+#### Step 22: Weekday and source-file diagnostics
+
+All-event daily counts reconcile to 16,113,835 records. The source-file/date
+mapping contains 334 files and 334 dates, with one observed date per file and
+one file per date in this dataset. Weekday means reproduce the earlier
+notebook's descriptive values:
+
+| Weekday | Observed dates | Mean event records per observed date |
+|---|---:|---:|
+| Tuesday | 47 | 63,745.70 |
+| Friday | 48 | 8,144.63 |
+| Saturday | 49 | 22,596.33 |
+
+Friday activity is substantially lower in these records, while Saturday
+activity is also lower than most other weekdays. This is a descriptive
+weekday pattern only; the analysis does not infer a cause. No device
+identifiers are available, and these event counts do not measure traffic
+exposure or prove network coverage.
+
+The source date range is March 1, 2023 through March 30, 2024. Events are
+present in 11 calendar months; October and November 2023 have no event records
+in the analyzed data. This absence is not evidence of good GSM coverage.
+
+**Validation:** 16,113,835 rows, 334 observed dates, and the start/end
+high-cell totals above reconciled. The weekday means matched the preserved
+notebook results within 0.01 event. The generated stage contains 24 aggregate
+CSV tables and 16 figures under `docs/tables/` and `docs/figures/`.
+
+### 9.7 Findings Consolidation (Step 23)
+
+`src/08_project_consolidation.py` validates the existing aggregate outputs and
+creates `docs/FINDINGS.md`, `docs/tables/project_key_metrics.csv`,
+`docs/tables/project_analysis_summary.csv`, and
+`docs/tables/project_artifact_inventory.csv`. The metrics table contains 31
+verified project metrics, and the analysis summary documents 17 completed
+entries through Step 23. Duration mean, median, and over-24-hour counts are
+carried forward from the saved Step 10 notebook results documented above;
+Step 23 does not rescan or recalculate durations.
+
+The current inventory lists 44 CSV tables and 43 figures (87 artifact rows).
+The table count includes the key-metrics and analysis-summary CSVs but excludes
+`project_artifact_inventory.csv` itself to avoid recursive self-inventory.
+The inventory does not count the hidden `.gitkeep` placeholder in
+`docs/figures/`. The prior notebook estimate of 35 tables does not match the
+current local files; the generated inventory records the observed counts.
+Together, the 42 pre-existing CSV tables and three Step 23 output CSVs make 45
+CSV files in `docs/tables/` after consolidation.
+
+The two original notebooks remain unchanged. The downloaded Kaggle notebook
+still contains cached coordinate values and must be sanitized before public
+submission. Dashboard development (Step 24) remains pending.
 
 ## 10. Predictive Analytics
 

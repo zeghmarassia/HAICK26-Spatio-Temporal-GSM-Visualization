@@ -71,7 +71,7 @@ The project uses the following technologies:
 | H3 | Spatial aggregation (planned) |
 | Plotly | Interactive visualizations (planned) |
 | Streamlit | Dashboard development (planned) |
-| Scikit-learn | Machine learning and anomaly detection (planned) |
+| Scikit-learn | DBSCAN spatial clustering; predictive modeling remains planned |
 
 ## 5. Project Structure
 
@@ -84,19 +84,27 @@ HAICK26-Spatio-Temporal-GSM-Visualization/
 │
 ├── data/
 │   ├── raw/                 # Original CSV files (private)
-│   ├── interim/             # Intermediate data and reports (private)
-│   └── processed/           # Dashboard-ready datasets (private)
+│   ├── interim/
+│   │   └── raw_parquet/     # Ingested Parquet files (private)
+│   └── processed/
+│       ├── cleaned_parquet/ # Cleaned Parquet files (private)
+│       └── engineered_parquet/ # Feature-engineered Parquet files (private)
 │
 ├── src/
 │   ├── 01_ingest.py         # CSV ingestion and Parquet conversion
-│   ├── 02_validate.py       # Data quality validation (next stage)
+│   ├── 02_validate.py
+│   ├── 02_validate_details.py
+│   ├── 03_clean_data.py
 │   ├── 03_feature_engineering.py
-│   ├── 04_spatial_analysis.py
-│   ├── 05_temporal_analysis.py
-│   └── 06_predictive_model.py
+│   ├── 04_spatial_analysis.py  # DBSCAN baseline and sensitivity
+│   ├── 05_temporal_analysis.py  # Spatial-temporal Steps 19–22
+│   ├── 06_predictive_model.py
+│   ├── 07_eda_steps_11_13.py
+│   └── 08_project_consolidation.py # Step 23 verified findings and inventory
 │
 ├── notebooks/
-│   └── 01_exploratory_data_analysis.ipynb
+│   ├── 01_exploratory_data_analysis.ipynb
+│   └── notebook4e1d242e80.ipynb # Kaggle analysis history; sanitize before publishing
 │
 ├── app/
 │   ├── dashboard.py
@@ -106,12 +114,19 @@ HAICK26-Spatio-Temporal-GSM-Visualization/
 ├── tests/
 │   ├── test_datetime.py
 │   ├── test_duration.py
-│   └── test_coordinates.py
+│   ├── test_coordinates.py
+│   ├── test_feature_engineering.py
+│   ├── test_eda_steps_11_13.py
+│   ├── test_spatial_dbscan.py
+│   ├── test_spatial_temporal_analysis.py
+│   └── test_project_consolidation.py
 │
 └── docs/
     ├── REPORT.md
+    ├── FINDINGS.md
     ├── decisions.md
-    └── figures/
+    ├── figures/
+    └── tables/
 ```
 
 Some directories and files are reserved for subsequent development stages.
@@ -149,13 +164,7 @@ source .venv/bin/activate
 
 ### Install dependencies
 
-For the current ingestion stage:
-
-```bash
-pip install pandas pyarrow
-```
-
-Alternatively, install all project dependencies when the requirements file has been completed:
+Install the project dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -266,28 +275,49 @@ The following table summarizes the implementation status.
 | Automatic delimiter detection | Completed |
 | Parquet conversion | Completed |
 | File inventory generation | Completed |
-| Data quality validation | Pending |
-| Exploratory Data Analysis | Pending |
-| Data cleaning | Pending |
-| Feature engineering | Pending |
-| Spatial analysis | Pending |
-| Temporal analysis | Pending |
+| Data quality validation | Completed; full cleaned-data scan reconciles to 16,113,835 records |
+| Exploratory Data Analysis | Steps 8–13 implemented; 22 EDA figures and 9 coordinate/temporal tables are available |
+| Data cleaning | Completed; all 334 files and 16,113,835 rows preserved |
+| Feature engineering | Completed; 334 engineered files and all 12 features validated |
+| Spatial analysis | Steps 14–18 complete; DBSCAN baseline and sensitivity outputs validated |
+| Temporal analysis | Steps 19–22 complete; 24 aggregate CSV tables and 16 figures validated |
 | Predictive analytics | Pending |
 | Interactive dashboard | Pending |
-| Final documentation | Pending |
+| Final documentation | Step 23 complete; 31 key metrics, 17 analysis-summary rows, 44 tables and 43 figures inventoried |
 
 ## 10. Next Development Steps
 
-The next stages will follow this pipeline:
+The next stages are:
 
-1. **Data Validation:** Identify missing values, inconsistent schemas, invalid coordinates, and other data quality issues.
-2. **Exploratory Data Analysis:** Examine event distributions, temporal patterns, geographical distributions, and data collection limitations.
-3. **Data Cleaning:** Handle invalid records and missing values while preserving meaningful observations.
-4. **Feature Engineering:** Extract useful temporal, spatial, and event-related features.
-5. **Spatial Analysis:** Aggregate events geographically and identify recurring GSM degradation areas.
-6. **Temporal Analysis:** Investigate hourly, daily, monthly, and historical event patterns.
-7. **Predictive Analytics:** Explore hotspot prediction and anomaly detection as a bonus objective.
-8. **Dashboard Development:** Integrate the analyses into an interactive visualization platform.
+1. Develop and test the dashboard (Step 24).
+2. Sanitize the historical Kaggle notebook and review all public artifacts for data-sharing compliance.
+
+### Reproduce spatial-temporal Steps 19–22
+
+After feature engineering and spatial Steps 14–18 have completed, run:
+
+```bash
+python src/05_temporal_analysis.py
+```
+
+The script scans engineered Parquet in 100,000-row batches, reconciles the
+high-cell endpoint totals and source-file/date counts, and writes aggregate
+tables to `docs/tables/` and figures to `docs/figures/`. A complete validated
+rerun leaves existing outputs unchanged; partial table sets are not silently
+overwritten.
+
+### Reproduce Step 23 consolidation
+
+After the analysis tables and figures are current, run:
+
+```bash
+python src/08_project_consolidation.py
+```
+
+This validates the existing aggregate evidence and creates `docs/FINDINGS.md`
+plus the key-metrics, analysis-summary, and artifact-inventory CSVs. The
+inventory records 44 CSV tables and 43 figures; it excludes its own CSV to
+avoid recursive self-inventory. A validated rerun does not rewrite outputs.
 
 ## 11. Methodological Principle
 

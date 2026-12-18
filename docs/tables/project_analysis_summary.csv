@@ -1,0 +1,18 @@
+Step,Phase,Status,Main result
+01–07,"Ingestion, validation, cleaning and feature engineering",Completed,"334 source files and 16,113,835 records preserved; 334 engineered files validated."
+08,Source-file event distribution,Completed,Event volume compared across the available source files.
+09,Event descriptions and values,Completed,"Event descriptions, values and EventType schema variation reviewed."
+10,Event duration,Completed,Duration distribution and long-duration records assessed; no outliers removed.
+11,Coordinate completeness,Completed,Endpoint validity assessed; partial-coordinate events retained.
+12,Temporal distribution,Completed,"Year, month, weekday, hour and daily distributions analyzed."
+13,EDA inventory,Completed,EDA figures and coordinate/temporal outputs inventoried.
+14,Geographic distribution,Completed,"Endpoint observations aggregated into a 0.1-degree grid with 4,034 non-empty cells."
+15,High-concentration cells,Completed,"41 selected cells contain 13,660,576 endpoint observations."
+16,Spatial comparison,Completed,High-concentration map and start/end endpoint counts compared.
+17,DBSCAN clustering,Completed,Three clusters contain 14 cells; 27 cells are noise at the 15 km baseline.
+18,DBSCAN sensitivity,Completed,"Cluster structure compared at 10, 15, 20 and 25 km."
+19,Temporal activity in high-concentration areas,Completed,"Daily, monthly, cell and cluster endpoint activity reconciled."
+20,Hourly and weekday patterns,Completed,Hourly and weekday endpoint patterns compared across clusters and noise cells.
+21,Observed-date normalization,Completed,Endpoint activity normalized by actual observed-date exposure.
+22,Weekday anomaly investigation,Completed,Weekday means and source-file/date mapping validated descriptively.
+23,Findings consolidation,Completed,31 metrics and artifact inventory created for 44 tables and 43 figures.
