@@ -419,29 +419,170 @@ Figures:
 
 ### 8.1 Approved Cleaning Rules
 
-The cleaning strategy is conservative and non-destructive. Original values remain available for traceability; normalized fields and derived quality flags support downstream analysis.
+The cleaning strategy is conservative and non-destructive. Original values remain available for traceability, while normalized fields and derived quality flags support downstream analysis.
 
 | Data area | Rule | Validation outcome | Downstream action |
 |---|---|---|---|
-| Strings | Trim whitespace and convert empty strings to missing | No empty strings observed | Apply consistently to text fields |
-| Start coordinates | Missing, malformed, or out-of-range values become missing | 21.12% missing; 102 malformed; no out-of-range values | Keep for non-spatial analysis |
-| End coordinates | Missing, malformed, or out-of-range values become missing | 0.105% missing; 111 malformed; no out-of-range values | Keep records with a valid endpoint |
-| Coordinate ranges | Longitude `[-180, 180]`; latitude `[-90, 90]` | No out-of-range endpoints | Never clip or reconstruct invalid coordinates |
-| Timestamps | Parse `DD/MM/YYYY` dates and `HH:MM:SS` times | 106 invalid end timestamps; no invalid start timestamps | Preserve invalid endpoints as missing |
-| Negative intervals | Flag end-before-start records | 3 records | Do not automatically reverse timestamps |
-| Durations | Parse elapsed `HH:MM:SS`, including hours above 24 | 107 missing; no malformed values; 51 above 24 hours | Preserve values and add mismatch flags |
-| Duration consistency | Compare duration to elapsed time within 1 second | 0 mismatches | Do not overwrite reported durations |
-| Exact duplicates | Count and flag exact duplicate records | 884 duplicates in 40 batches | Preserve until duplicate source behavior is confirmed |
-| EventType | Preserve and normalize missing values | `Detail` in 126,735 records across two files | Limited additional coverage |
+| Strings | Preserve original values and normalize fields where required | No empty strings observed during validation | Retain original fields for traceability |
+| Start coordinates | Parse longitude and latitude; flag missing or malformed values | 21.12% missing; 102 malformed; no out-of-range values | Keep records for non-spatial analysis |
+| End coordinates | Parse longitude and latitude; flag missing or malformed values | 0.105% missing; 111 malformed; no out-of-range values | Keep records with valid endpoints for spatial analysis |
+| Coordinate ranges | Validate longitude `[-180, 180]` and latitude `[-90, 90]` | No out-of-range endpoints | Never clip or reconstruct invalid coordinates |
+| Timestamps | Parse `DD/MM/YYYY` dates and `HH:MM:SS` times | No invalid start timestamps; 106 missing or invalid end timestamps | Preserve records with incomplete timestamps |
+| Negative intervals | Flag records where the end timestamp precedes the start timestamp | 3 records | Do not automatically reverse timestamps |
+| Durations | Parse elapsed `HH:MM:SS`, including durations exceeding 24 hours | 107 missing or invalid; 51 durations above 24 hours | Preserve reported values and derive duration in seconds |
+| Duration consistency | Compare reported duration with timestamp-derived elapsed time using a 1-second tolerance | 0 mismatches | Do not overwrite reported durations |
+| Exact duplicates | Count and flag exact duplicate records | 884 duplicates identified in 40 processing batches | Preserve until duplicate source behavior is confirmed |
+| EventType | Preserve the field and normalize its schema across files | `Detail` in 126,735 records across two files | Treat absence in other files as schema variation |
 
-Rules and rationale are documented as [D014 in the decisions log](decisions.md).
+The cleaning rules and their rationale are documented in [D014 in the decisions log](decisions.md).
 
+### 8.2 Cleaning Pipeline Implementation
 
-The Kaggle-compatible cleaning pipeline has been executed over all 334 source CSV files in 100,000-row chunks. It generated 334 raw Parquet files and 334 cleaned Parquet files, preserving all 16,113,835 records. The cleaned dataset includes parsed start/end timestamps, elapsed duration in seconds, numeric EventValue, parsed longitude/latitude fields, coordinate-validity flags, coordinate-completeness categories, and duration/timestamp consistency flags. Original source fields are retained for traceability.
+A Kaggle-compatible cleaning pipeline was implemented and executed across all 334 source CSV files using 100,000-row processing batches.
 
-This implementation is the current executable cleaning workflow. It should not be represented as an exact reproduction of an earlier cleaning script unless that script is recovered and compared directly.
+The pipeline generated:
 
-Feature engineering beyond these cleaning and parsing fields is the next implementation stage.
+- 334 raw Parquet files.
+- 334 cleaned Parquet files.
+- 16,113,835 processed records.
+- Zero failed source files.
+
+The cleaned dataset preserves all original columns and adds normalized fields for downstream analysis, including:
+
+- Parsed start and end timestamps.
+- Duration in seconds.
+- Numeric `EventValue`.
+- Parsed start and end longitude and latitude.
+- Coordinate validity flags.
+- Coordinate completeness categories.
+- Duration and timestamp consistency flags.
+
+The resulting dataset was verified against the original ingestion output. All 16,113,835 records were preserved.
+
+This is the current executable cleaning workflow. It should not be described as an exact reproduction of an earlier cleaning script unless that script is recovered and compared directly.
+
+### 8.3 Feature Engineering Overview
+
+Feature engineering was performed on the cleaned Parquet dataset to prepare the data for spatial, temporal, and subsequent analytical tasks.
+
+The process preserved all existing columns and introduced 12 derived features.
+
+| Feature | Description |
+|---|---|
+| `EventDate` | Date extracted from the event start timestamp |
+| `EventYear` | Year of the event |
+| `EventMonth` | Month of the event |
+| `EventDay` | Day of the month |
+| `EventHour` | Hour of the event |
+| `EventWeekday` | Numeric day of the week |
+| `EventWeekdayName` | Weekday name |
+| `IsWeekend` | Indicates whether the event occurred on a weekend |
+| `DurationCategory` | Groups events into duration intervals |
+| `StartPointAvailable` | Indicates whether valid start coordinates are available |
+| `EndPointAvailable` | Indicates whether valid end coordinates are available |
+| `EndpointSeparationKm` | Haversine distance between valid start and end coordinates, in kilometres |
+
+### 8.4 Duration Categorization
+
+Events were grouped into six duration categories:
+
+| Category | Duration interval |
+|---|---|
+| Under 1 minute | Less than 60 seconds |
+| 1–5 minutes | 60 to less than 300 seconds |
+| 5–15 minutes | 300 to less than 900 seconds |
+| 15–60 minutes | 900 to less than 3,600 seconds |
+| 1–24 hours | 3,600 to less than 86,400 seconds |
+| Over 24 hours | 86,400 seconds or more |
+
+Missing or invalid durations and records with negative timestamp intervals were left unclassified rather than assigned misleading categories.
+
+The resulting distribution was:
+
+| Duration category | Event count |
+|---|---:|
+| Under 1 minute | 4,887,407 |
+| 1–5 minutes | 7,900,702 |
+| 5–15 minutes | 2,815,361 |
+| 15–60 minutes | 503,704 |
+| 1–24 hours | 6,500 |
+| Over 24 hours | 51 |
+| Missing or invalid | 110 |
+
+### 8.5 Endpoint Separation
+
+The distance between valid start and end coordinates was calculated using the Haversine formula, with an Earth radius of 6,371.0088 km.
+
+This feature represents geographic separation between the two reported endpoints. It must not be interpreted as actual vehicle travel distance or reconstructed movement because the dataset does not provide device identifiers or continuous trajectories.
+
+The calculation produced the following results:
+
+| Metric | Result |
+|---|---:|
+| Valid endpoint pairs | 12,710,154 |
+| Mean separation | 2.4628 km |
+| Median separation | 0.3009 km |
+| Standard deviation | 29.2481 km |
+| Minimum separation | 0 km |
+| Maximum separation | 16,413.8178 km |
+| 90th percentile | 3.0208 km |
+| 95th percentile | 6.0810 km |
+| 99th percentile | 17.9442 km |
+
+The analysis identified two records with unusually large endpoint separations whose start coordinates fall outside the bounding box of the valid end coordinates. These records were retained in the engineered dataset for traceability and further investigation. They were not automatically classified as invalid solely because of their separation.
+
+### 8.6 Feature Engineering Validation
+
+The engineered dataset was validated against the cleaned dataset across all 16,113,835 records.
+
+The validation covered:
+
+- Correct extraction of date and time features.
+- Correct weekday and weekend classification.
+- Correct duration category assignment.
+- Consistency of start and end coordinate availability flags.
+- Correct calculation of endpoint separation.
+- Absence of non-finite distance values.
+- Preservation of the original record count.
+
+All implemented validation checks passed:
+
+| Validation check | Mismatches |
+|---|---:|
+| EventDate | 0 |
+| EventYear | 0 |
+| EventMonth | 0 |
+| EventDay | 0 |
+| EventHour | 0 |
+| EventWeekday | 0 |
+| EventWeekdayName | 0 |
+| IsWeekend | 0 |
+| DurationCategory | 0 |
+| StartPointAvailable | 0 |
+| EndPointAvailable | 0 |
+| Endpoint separation validity | 0 |
+
+A total of 12,710,154 records had valid endpoint distances. No non-finite distance values were found.
+
+**Validation result: All implemented feature engineering checks passed.**
+
+### 8.7 Output Files
+
+The feature engineering pipeline generated its outputs under:
+
+`data/processed/engineered_parquet/`
+
+The directory contains:
+
+- 334 engineered Parquet files.
+- `feature_engineering_manifest.csv`, documenting the processing results.
+
+Additional diagnostic outputs include:
+
+- `endpoint_separation_extremes.csv`
+- `start_coordinates_outside_end_extent.csv`
+
+The engineered dataset is the input for the subsequent spatial and temporal analysis stages.
 
 ## 9. Spatial and Temporal Analysis
 

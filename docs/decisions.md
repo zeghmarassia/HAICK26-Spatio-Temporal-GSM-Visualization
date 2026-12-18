@@ -409,3 +409,44 @@ The following topics will be documented when the corresponding stages are implem
 **Rationale:** Statistical extremeness does not establish data error. Durations may legitimately exceed 24 hours because `TotalDuration` represents elapsed time.
 
 **Consequences:** Keep duration values unchanged, expose quality flags, and investigate extreme cases only with domain evidence. Use the documented duration categories and the regenerated category table for reporting.
+
+---
+
+### D020 — Derived Temporal Features
+
+**Decision:** Generate calendar-based temporal features from `EventStartTimestamp`, including event date, year, month, day, hour, weekday, weekday name, and weekend indicator.
+
+**Rationale:** These features support temporal aggregation, visualization, and subsequent analysis without repeatedly parsing the original timestamps.
+
+### D021 — Duration Categories
+
+**Decision:** Categorize valid non-negative durations using the following intervals:
+
+- Under 1 minute
+- 1–5 minutes
+- 5–15 minutes
+- 15–60 minutes
+- 1–24 hours
+- Over 24 hours
+
+Invalid durations and negative timestamp intervals remain unclassified.
+
+**Rationale:** Duration categories make event-duration distributions easier to interpret while preserving the original duration values.
+
+### D022 — Endpoint Separation
+
+**Decision:** Calculate the Haversine distance between valid start and end coordinates and store it as `EndpointSeparationKm`.
+
+**Rationale:** This provides a geographic separation measure for events with two valid endpoints. It must not be interpreted as actual vehicle travel distance or reconstructed device movement.
+
+### D023 — Preserve Extreme Spatial Separations
+
+**Decision:** Retain all calculated endpoint separations, including extreme values, in the engineered dataset.
+
+**Rationale:** The two largest observed spatial anomalies require further investigation. Both records pass basic coordinate-range validation, but their geographic separation is unusually large. They will be flagged for analytical review rather than automatically removed.
+
+### D024 — Feature Engineering Validation
+
+**Decision:** Validate all derived features against their source columns and formulas before accepting the engineered dataset.
+
+**Result:** All 16,113,835 records passed the implemented validation checks with zero temporal, duration-category, or coordinate-availability mismatches. All 12,710,154 valid endpoint pairs had finite calculated separation values.
