@@ -1,5 +1,11 @@
 """Streamlit entry point for the HAICK26 GSM Analytics Dashboard."""
+import sys
+from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+    
 import streamlit as st
 
 from app.components.layout import apply_global_styles
