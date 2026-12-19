@@ -1,4 +1,3 @@
-"# HAICK26-Spatio-Temporal-GSM-Visualization" 
 # HAICK 2026 – Spatio-Temporal GSM Visualization Challenge
 
 **Proposed by:** ATS  
@@ -69,8 +68,8 @@ The project uses the following technologies:
 | PyArrow | Parquet storage and efficient data processing |
 | GeoPandas | Geospatial analysis (planned) |
 | H3 | Spatial aggregation (planned) |
-| Plotly | Interactive visualizations (planned) |
-| Streamlit | Dashboard development (planned) |
+| Plotly | Interactive visualizations |
+| Streamlit | Dashboard application and navigation |
 | Scikit-learn | DBSCAN spatial clustering; predictive modeling remains planned |
 
 ## 5. Project Structure
@@ -88,7 +87,8 @@ HAICK26-Spatio-Temporal-GSM-Visualization/
 │   │   └── raw_parquet/     # Ingested Parquet files (private)
 │   └── processed/
 │       ├── cleaned_parquet/ # Cleaned Parquet files (private)
-│       └── engineered_parquet/ # Feature-engineered Parquet files (private)
+│       ├── engineered_parquet/ # Feature-engineered Parquet files (private)
+│       └── dashboard_aggregates/ # Precomputed dashboard datasets
 │
 ├── src/
 │   ├── 01_ingest.py         # CSV ingestion and Parquet conversion
@@ -100,7 +100,8 @@ HAICK26-Spatio-Temporal-GSM-Visualization/
 │   ├── 05_temporal_analysis.py  # Spatial-temporal Steps 19–22
 │   ├── 06_predictive_model.py
 │   ├── 07_eda_steps_11_13.py
-│   └── 08_project_consolidation.py # Step 23 verified findings and inventory
+│   ├── 08_project_consolidation.py # Step 23 verified findings and inventory
+│   └── 09_dashboard_data_preparation.py # Step 24 dashboard aggregates
 │
 ├── notebooks/
 │   ├── 01_exploratory_data_analysis.ipynb
@@ -109,7 +110,16 @@ HAICK26-Spatio-Temporal-GSM-Visualization/
 ├── app/
 │   ├── dashboard.py
 │   ├── components/
+│   │   └── layout.py
+│   ├── pages/
+│   │   ├── executive_overview.py
+│   │   ├── spatial_intelligence.py
+│   │   ├── historical_explorer.py
+│   │   ├── data_reliability.py
+│   │   └── event_explorer.py
 │   └── utils/
+│       ├── config.py
+│       └── data_loader.py
 │
 ├── tests/
 │   ├── test_datetime.py
@@ -119,7 +129,9 @@ HAICK26-Spatio-Temporal-GSM-Visualization/
 │   ├── test_eda_steps_11_13.py
 │   ├── test_spatial_dbscan.py
 │   ├── test_spatial_temporal_analysis.py
-│   └── test_project_consolidation.py
+│   ├── test_project_consolidation.py
+│   ├── test_dashboard_data_preparation.py
+│   └── test_dashboard_foundation.py
 │
 └── docs/
     ├── REPORT.md
@@ -282,15 +294,16 @@ The following table summarizes the implementation status.
 | Spatial analysis | Steps 14–18 complete; DBSCAN baseline and sensitivity outputs validated |
 | Temporal analysis | Steps 19–22 complete; 24 aggregate CSV tables and 16 figures validated |
 | Predictive analytics | Pending |
-| Interactive dashboard | Pending |
+| Interactive dashboard | Foundation established; navigation, shared layout, validated aggregate loading, and five page placeholders are implemented |
 | Final documentation | Step 23 complete; 31 key metrics, 17 analysis-summary rows, 44 tables and 43 figures inventoried |
 
 ## 10. Next Development Steps
 
 The next stages are:
 
-1. Develop and test the dashboard (Step 24).
-2. Sanitize the historical Kaggle notebook and review all public artifacts for data-sharing compliance.
+1. Implement the executive, spatial, temporal, reliability, and event views.
+2. Add dashboard visualizations and cross-page filters.
+3. Sanitize the historical Kaggle notebook and review all public artifacts for data-sharing compliance.
 
 ### Reproduce spatial-temporal Steps 19–22
 
@@ -318,6 +331,49 @@ This validates the existing aggregate evidence and creates `docs/FINDINGS.md`
 plus the key-metrics, analysis-summary, and artifact-inventory CSVs. The
 inventory records 44 CSV tables and 43 figures; it excludes its own CSV to
 avoid recursive self-inventory. A validated rerun does not rewrite outputs.
+
+### Prepare dashboard datasets (Step 24)
+
+After feature engineering and the existing spatial-temporal aggregates are
+available, run:
+
+```bash
+python src/09_dashboard_data_preparation.py
+```
+
+The script scans engineered Parquet in bounded batches and writes spatial-cell,
+daily/hourly interval, `EventValue`, coordinate-quality, and validation outputs
+under `data/processed/dashboard_aggregates/`. It uses the existing 0.1-degree
+grid, preserves long recorded durations, and distinguishes event starts from
+valid interval overlap. It prepares data for the Streamlit interface but does
+not implement dashboard visualizations. Review the
+competition's data-sharing rules before publishing the derived spatial tables.
+The output directory is validated before publication, and a complete rerun
+validates existing outputs without rewriting them.
+
+### Run the dashboard foundation
+
+From the project root, start the Streamlit app with:
+
+```bash
+streamlit run app/dashboard.py
+```
+
+The current foundation provides:
+
+- A wide-page Streamlit shell and shared visual layout.
+- Sidebar navigation for Executive Overview, Spatial Intelligence,
+  Historical Explorer, Data Reliability, and Event Explorer.
+- Cached loading for the prepared CSV and Parquet aggregates.
+- Aggregate-specific column validation and clear missing-data errors.
+- Repository-relative path resolution for dashboard datasets.
+- Empty-state page implementations ready for the visualization phase.
+
+Run the focused foundation tests with:
+
+```bash
+python -m unittest tests.test_dashboard_foundation
+```
 
 ## 11. Methodological Principle
 
