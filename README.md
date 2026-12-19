@@ -294,16 +294,18 @@ The following table summarizes the implementation status.
 | Spatial analysis | Steps 14–18 complete; DBSCAN baseline and sensitivity outputs validated |
 | Temporal analysis | Steps 19–22 complete; 24 aggregate CSV tables and 16 figures validated |
 | Predictive analytics | Pending |
-| Interactive dashboard | Foundation established; navigation, shared layout, validated aggregate loading, and five page placeholders are implemented |
+| Interactive dashboard | Completed; Executive Overview, Spatial Intelligence, Historical Explorer, Data Reliability, and Event Explorer are implemented with validated prepared-dataset loading |
 | Final documentation | Step 23 complete; 31 key metrics, 17 analysis-summary rows, 44 tables and 43 figures inventoried |
 
-## 10. Next Development Steps
+## 10. Finalization and Reproduction
 
-The next stages are:
+The required analysis and dashboard stages are complete. Remaining work is
+limited to optional predictive enhancement and public-release preparation:
 
-1. Implement the executive, spatial, temporal, reliability, and event views.
-2. Add dashboard visualizations and cross-page filters.
-3. Sanitize the historical Kaggle notebook and review all public artifacts for data-sharing compliance.
+1. Optional: develop and validate the predictive weak-signal hotspot model.
+2. Sanitize the historical Kaggle notebook.
+3. Review all public artifacts for data-sharing and privacy compliance.
+4. Run the complete test suite before publication.
 
 ### Reproduce spatial-temporal Steps 19–22
 
@@ -351,7 +353,7 @@ competition's data-sharing rules before publishing the derived spatial tables.
 The output directory is validated before publication, and a complete rerun
 validates existing outputs without rewriting them.
 
-### Run the dashboard foundation
+### Run the dashboard
 
 From the project root, start the Streamlit app with:
 
@@ -359,15 +361,17 @@ From the project root, start the Streamlit app with:
 streamlit run app/dashboard.py
 ```
 
-The current foundation provides:
+The dashboard provides:
 
-- A wide-page Streamlit shell and shared visual layout.
+- A wide-page Streamlit shell with shared visual layout.
 - Sidebar navigation for Executive Overview, Spatial Intelligence,
   Historical Explorer, Data Reliability, and Event Explorer.
+- Interactive spatial, temporal, reliability, and event-level views.
 - Cached loading for the prepared CSV and Parquet aggregates.
 - Aggregate-specific column validation and clear missing-data errors.
 - Repository-relative path resolution for dashboard datasets.
-- Empty-state page implementations ready for the visualization phase.
+- Explicit safeguards for event-triggered observation gaps and non-unique
+  outage interpretation.
 
 Run the focused foundation tests with:
 
