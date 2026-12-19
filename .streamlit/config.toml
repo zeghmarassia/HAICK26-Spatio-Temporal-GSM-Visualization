@@ -5,6 +5,16 @@ backgroundColor = "#0B1220"
 secondaryBackgroundColor = "#131D2B"
 textColor = "#E8EEF4"
 font = "sans serif"
+borderColor = "#263548"
+showSidebarBorder = true
+baseRadius = "medium"
+
+[theme.sidebar]
+backgroundColor = "#111C2D"
+secondaryBackgroundColor = "#17253A"
+textColor = "#E8EEF4"
+borderColor = "#263548"
+primaryColor = "#56B4E9"
 
 [client]
 showSidebarNavigation = false

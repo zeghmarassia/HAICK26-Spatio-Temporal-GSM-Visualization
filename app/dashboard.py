@@ -22,23 +22,33 @@ def main() -> None:
     apply_global_styles()
 
     with st.sidebar:
-        st.markdown("## HAICK26")
-        st.caption("Spatio-temporal GSM analytics")
-        st.divider()
+        st.markdown(
+            """
+            <div class="sidebar-brand">
+                <div class="sidebar-brand-mark">H</div>
+                <div>
+                    <div class="sidebar-brand-title">HAICK26</div>
+                    <div class="sidebar-brand-subtitle">GSM Analytics</div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.caption("Spatio-temporal dashboard")
+        st.markdown("#### Explore")
         selected_page = st.radio(
-            "Navigate",
+            "Dashboard pages",
             options=tuple(PAGES),
+            key="sidebar-navigation",
             label_visibility="collapsed",
         )
-        st.divider()
         missing_aggregates = get_missing_aggregate_files()
         if missing_aggregates:
+            st.markdown("#### Data status")
             st.warning(
                 "Some prepared datasets are missing. Data pages will report "
                 "load errors until they are restored."
             )
-        else:
-            st.caption("Phase 2 prepared datasets detected.")
 
     try:
         PAGES[selected_page]()
