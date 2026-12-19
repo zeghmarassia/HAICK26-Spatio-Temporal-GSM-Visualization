@@ -9,6 +9,13 @@ import pandas as pd
 import pyarrow.dataset as ds
 import pyarrow.parquet as pq
 
+try:
+    from spatial_grid import assign_grid_centers
+except ModuleNotFoundError as error:
+    if error.name != "spatial_grid":
+        raise
+    from src.spatial_grid import assign_grid_centers
+
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 ENGINEERED_DIR = PROJECT_DIR / "data" / "processed" / "engineered_parquet"
@@ -17,16 +24,7 @@ FIGURE_DIR = PROJECT_DIR / "docs" / "figures"
 HIGH_CELLS_FILE = TABLE_DIR / "spatial_high_concentration_cells.csv"
 CLUSTER_FILE = TABLE_DIR / "spatial_dbscan_sensitivity_assignments.csv"
 
-GRID_SIZE = 0.1
 BATCH_SIZE = 100_000
-EARTH_GRID_LON_MIN, EARTH_GRID_LON_MAX = -8.5, 38.3
-EARTH_GRID_LAT_MIN, EARTH_GRID_LAT_MAX = -6.7, 38.4
-LON_EDGES = np.arange(
-    EARTH_GRID_LON_MIN, EARTH_GRID_LON_MAX + GRID_SIZE, GRID_SIZE
-)
-LAT_EDGES = np.arange(
-    EARTH_GRID_LAT_MIN, EARTH_GRID_LAT_MAX + GRID_SIZE, GRID_SIZE
-)
 WEEKDAY_NAMES = (
     "Monday",
     "Tuesday",
@@ -92,36 +90,6 @@ FIGURE_FILES = (
     "weekday_anomaly_monthly_heatmap.png",
     "weekday_anomaly_source_file_counts.png",
 )
-
-
-def assign_grid_centers(longitude, latitude):
-    """Return in-grid masks and rounded centers using the existing 0.1° grid."""
-    longitude = np.asarray(longitude, dtype=np.float64)
-    latitude = np.asarray(latitude, dtype=np.float64)
-    inside = (
-        np.isfinite(longitude)
-        & np.isfinite(latitude)
-        & (longitude >= LON_EDGES[0])
-        & (longitude <= LON_EDGES[-1])
-        & (latitude >= LAT_EDGES[0])
-        & (latitude <= LAT_EDGES[-1])
-    )
-    longitude_center = np.full(len(longitude), np.nan, dtype=np.float64)
-    latitude_center = np.full(len(latitude), np.nan, dtype=np.float64)
-    if not inside.any():
-        return inside, longitude_center, latitude_center
-
-    lon_idx = np.searchsorted(LON_EDGES, longitude[inside], side="right") - 1
-    lat_idx = np.searchsorted(LAT_EDGES, latitude[inside], side="right") - 1
-    lon_idx[longitude[inside] == LON_EDGES[-1]] = len(LON_EDGES) - 2
-    lat_idx[latitude[inside] == LAT_EDGES[-1]] = len(LAT_EDGES) - 2
-    longitude_center[inside] = (
-        (LON_EDGES[lon_idx] + LON_EDGES[lon_idx + 1]) / 2
-    ).round(2)
-    latitude_center[inside] = (
-        (LAT_EDGES[lat_idx] + LAT_EDGES[lat_idx + 1]) / 2
-    ).round(2)
-    return inside, longitude_center, latitude_center
 
 
 def _cell_key(longitude_center, latitude_center):

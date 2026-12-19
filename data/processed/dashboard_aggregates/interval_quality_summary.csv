@@ -1,0 +1,21 @@
+Metric,Count,Definition
+TotalEventRecords,16113835,All input records.
+ValidStartTimestampCount,16113835,Parsed start timestamp exists.
+MissingStartTimestampCount,0,No start time; cannot be assigned to a temporal bin.
+ValidEndTimestampCount,16113729,Parsed end timestamp exists.
+MissingEndTimestampCount,106,No end time; interval activity is unknown.
+MissingEndWithValidStartCount,106,"Start exists, end is missing."
+MissingStartWithValidEndCount,0,"End exists, start is missing."
+MissingBothTimestampsCount,0,Both interval timestamps are missing.
+NegativeIntervalCount,3,End precedes start; excluded from interval overlap.
+ZeroLengthIntervalCount,4076,Equal start and end; zero overlap under half-open semantics.
+ValidPositiveIntervalCount,16109650,"Start and end exist, with end later than start."
+ValidRecordedDurationCount,16113728,Nonnegative numeric reported duration; long durations retained.
+MissingRecordedDurationCount,107,DurationSeconds is null or nonnumeric.
+MalformedRecordedDurationCount,0,Source duration was marked malformed.
+NegativeRecordedDurationCount,0,Numeric reported duration below zero.
+ValidDurationWithoutStartDateCount,0,"Valid duration and start coordinate, but no start timestamp."
+SpatialStartWithoutStartDateCount,0,"Valid in-grid start coordinate, but no start timestamp."
+SpatialEndWithoutStartDateCount,0,"Valid in-grid end coordinate, but no start timestamp."
+SpatialDurationSumWithoutStartDateSeconds,0,Recorded-duration seconds in start cells without a usable event-start date.
+ValidIntervalOverlapSeconds,3413096523,Timestamp-derived overlap seconds across valid positive intervals.

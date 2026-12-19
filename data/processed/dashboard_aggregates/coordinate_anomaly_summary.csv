@@ -1,0 +1,12 @@
+Metric,Count,Interpretation
+MissingStartCoordinateCount,3403186,Records with a missing or blank original start-coordinate string.
+MissingEndCoordinateCount,16862,Records with a missing or blank original end-coordinate string.
+InvalidStartCoordinateCount,3403288,Records whose start coordinate failed the cleaning validity check.
+InvalidEndCoordinateCount,16973,Records whose end coordinate failed the cleaning validity check.
+MalformedStartCoordinateCount,102,Malformed start-coordinate candidates; not confirmed GPS failures.
+MalformedEndCoordinateCount,111,Malformed end-coordinate candidates; not confirmed GPS failures.
+OutOfRangeStartCoordinateCount,0,Start coordinates outside longitude/latitude ranges.
+OutOfRangeEndCoordinateCount,0,End coordinates outside longitude/latitude ranges.
+ValidStartOutsideGridCount,2,Valid start coordinates outside the existing 0.1-degree grid extent.
+ValidEndOutsideGridCount,0,Valid end coordinates outside the existing 0.1-degree grid extent.
+IdenticalValidEndpointCount,461753,Identical valid endpoints; not evidence of a stationary device.

@@ -1,0 +1,20 @@
+Check,Expected,Actual,Passed
+Input row count,16113835,16113835,True
+Valid start timestamps,16113835,16113835,True
+Start endpoint records,12710547,12710547,True
+End endpoint records,16096862,16096862,True
+Observed source dates,334,334,True
+Existing grid start endpoints,12710545,12710545,True
+Existing grid end endpoints,16096862,16096862,True
+High-cell start endpoints,6152041,6152041,True
+High-cell end endpoints,7508535,7508535,True
+"Interval overlap seconds, daily",3413096523,3413096523,True
+"Interval overlap seconds, hourly",3413096523,3413096523,True
+Numeric EventValue records,16113728,16113728,True
+EventValue distribution total,16113835,16113835,True
+EventValue daily total,16113835,16113835,True
+Spatial daily event count,12710545,12710545,True
+Spatial daily start endpoints,12710545,12710545,True
+Spatial daily end endpoints with valid start date,16096862,16096862,True
+Spatial daily duration count with valid start date,12710485,12710485,True
+Spatial daily duration sum with valid start date,2388772170,2388772170,True

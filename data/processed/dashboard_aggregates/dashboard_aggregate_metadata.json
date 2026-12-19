@@ -1,0 +1,2063 @@
+{
+  "script": "src/09_dashboard_data_preparation.py",
+  "script_version": "1.1",
+  "generated_utc": "2026-12-18T22:20:27.103632+00:00",
+  "input_directory": "data/processed/engineered_parquet",
+  "input_file_count": 334,
+  "input_record_count": 16113835,
+  "input_files": [
+    {
+      "file": "00000.parquet",
+      "rows": 57949,
+      "size_bytes": 4555095,
+      "modified_time_ns": 1797615920758220200
+    },
+    {
+      "file": "00001.parquet",
+      "rows": 59449,
+      "size_bytes": 4668723,
+      "modified_time_ns": 1797615921574966000
+    },
+    {
+      "file": "00002.parquet",
+      "rows": 57908,
+      "size_bytes": 4587415,
+      "modified_time_ns": 1797615922337904500
+    },
+    {
+      "file": "00003.parquet",
+      "rows": 5762,
+      "size_bytes": 548803,
+      "modified_time_ns": 1797615922459843100
+    },
+    {
+      "file": "00004.parquet",
+      "rows": 20182,
+      "size_bytes": 1740137,
+      "modified_time_ns": 1797615922725574600
+    },
+    {
+      "file": "00005.parquet",
+      "rows": 55891,
+      "size_bytes": 4439624,
+      "modified_time_ns": 1797615923266064600
+    },
+    {
+      "file": "00006.parquet",
+      "rows": 56463,
+      "size_bytes": 4477917,
+      "modified_time_ns": 1797615923825510000
+    },
+    {
+      "file": "00007.parquet",
+      "rows": 56823,
+      "size_bytes": 4472935,
+      "modified_time_ns": 1797615924693617100
+    },
+    {
+      "file": "00008.parquet",
+      "rows": 56541,
+      "size_bytes": 4499258,
+      "modified_time_ns": 1797615925748857500
+    },
+    {
+      "file": "00009.parquet",
+      "rows": 56678,
+      "size_bytes": 4541201,
+      "modified_time_ns": 1797615926403856800
+    },
+    {
+      "file": "00010.parquet",
+      "rows": 6240,
+      "size_bytes": 611133,
+      "modified_time_ns": 1797615926585546200
+    },
+    {
+      "file": "00011.parquet",
+      "rows": 19400,
+      "size_bytes": 1723021,
+      "modified_time_ns": 1797615926825636200
+    },
+    {
+      "file": "00012.parquet",
+      "rows": 55098,
+      "size_bytes": 4353197,
+      "modified_time_ns": 1797615927336765800
+    },
+    {
+      "file": "00013.parquet",
+      "rows": 55646,
+      "size_bytes": 4389504,
+      "modified_time_ns": 1797615928077031000
+    },
+    {
+      "file": "00014.parquet",
+      "rows": 56414,
+      "size_bytes": 4464999,
+      "modified_time_ns": 1797615928539520200
+    },
+    {
+      "file": "00015.parquet",
+      "rows": 58121,
+      "size_bytes": 4589699,
+      "modified_time_ns": 1797615929026410700
+    },
+    {
+      "file": "00016.parquet",
+      "rows": 57051,
+      "size_bytes": 4560308,
+      "modified_time_ns": 1797615929566786400
+    },
+    {
+      "file": "00017.parquet",
+      "rows": 6486,
+      "size_bytes": 622902,
+      "modified_time_ns": 1797615929717128300
+    },
+    {
+      "file": "00018.parquet",
+      "rows": 19733,
+      "size_bytes": 1713329,
+      "modified_time_ns": 1797615929900780100
+    },
+    {
+      "file": "00019.parquet",
+      "rows": 56335,
+      "size_bytes": 4456626,
+      "modified_time_ns": 1797615930386150800
+    },
+    {
+      "file": "00020.parquet",
+      "rows": 56148,
+      "size_bytes": 4403596,
+      "modified_time_ns": 1797615931269299500
+    },
+    {
+      "file": "00021.parquet",
+      "rows": 57091,
+      "size_bytes": 4562116,
+      "modified_time_ns": 1797615931716716800
+    },
+    {
+      "file": "00022.parquet",
+      "rows": 57773,
+      "size_bytes": 4612391,
+      "modified_time_ns": 1797615932626682700
+    },
+    {
+      "file": "00023.parquet",
+      "rows": 56139,
+      "size_bytes": 4484198,
+      "modified_time_ns": 1797615933118701800
+    },
+    {
+      "file": "00024.parquet",
+      "rows": 7661,
+      "size_bytes": 721152,
+      "modified_time_ns": 1797615933461521000
+    },
+    {
+      "file": "00025.parquet",
+      "rows": 21628,
+      "size_bytes": 1909519,
+      "modified_time_ns": 1797615933692557800
+    },
+    {
+      "file": "00026.parquet",
+      "rows": 56355,
+      "size_bytes": 4465273,
+      "modified_time_ns": 1797615934091661700
+    },
+    {
+      "file": "00027.parquet",
+      "rows": 57930,
+      "size_bytes": 4587394,
+      "modified_time_ns": 1797615934610754500
+    },
+    {
+      "file": "00028.parquet",
+      "rows": 58184,
+      "size_bytes": 4601027,
+      "modified_time_ns": 1797615935111385400
+    },
+    {
+      "file": "00029.parquet",
+      "rows": 58371,
+      "size_bytes": 4594313,
+      "modified_time_ns": 1797615935584134300
+    },
+    {
+      "file": "00030.parquet",
+      "rows": 56502,
+      "size_bytes": 4471735,
+      "modified_time_ns": 1797615936089824300
+    },
+    {
+      "file": "00031.parquet",
+      "rows": 20604,
+      "size_bytes": 1807945,
+      "modified_time_ns": 1797615936339005300
+    },
+    {
+      "file": "00032.parquet",
+      "rows": 59194,
+      "size_bytes": 4619326,
+      "modified_time_ns": 1797615936986162500
+    },
+    {
+      "file": "00033.parquet",
+      "rows": 59517,
+      "size_bytes": 4653716,
+      "modified_time_ns": 1797615937518703200
+    },
+    {
+      "file": "00034.parquet",
+      "rows": 60112,
+      "size_bytes": 4716659,
+      "modified_time_ns": 1797615937993583800
+    },
+    {
+      "file": "00035.parquet",
+      "rows": 59444,
+      "size_bytes": 4609039,
+      "modified_time_ns": 1797615938652975700
+    },
+    {
+      "file": "00036.parquet",
+      "rows": 59597,
+      "size_bytes": 4634065,
+      "modified_time_ns": 1797615939549903800
+    },
+    {
+      "file": "00037.parquet",
+      "rows": 6322,
+      "size_bytes": 617910,
+      "modified_time_ns": 1797615939702405100
+    },
+    {
+      "file": "00038.parquet",
+      "rows": 19384,
+      "size_bytes": 1703579,
+      "modified_time_ns": 1797615939911401100
+    },
+    {
+      "file": "00039.parquet",
+      "rows": 60520,
+      "size_bytes": 4654078,
+      "modified_time_ns": 1797615940592689800
+    },
+    {
+      "file": "00040.parquet",
+      "rows": 59840,
+      "size_bytes": 4675570,
+      "modified_time_ns": 1797615941056712600
+    },
+    {
+      "file": "00041.parquet",
+      "rows": 57743,
+      "size_bytes": 4532298,
+      "modified_time_ns": 1797615941554189000
+    },
+    {
+      "file": "00042.parquet",
+      "rows": 58701,
+      "size_bytes": 4581144,
+      "modified_time_ns": 1797615942108821500
+    },
+    {
+      "file": "00043.parquet",
+      "rows": 58771,
+      "size_bytes": 4599410,
+      "modified_time_ns": 1797615942602424700
+    },
+    {
+      "file": "00044.parquet",
+      "rows": 6010,
+      "size_bytes": 580155,
+      "modified_time_ns": 1797615942740408200
+    },
+    {
+      "file": "00045.parquet",
+      "rows": 20246,
+      "size_bytes": 1779381,
+      "modified_time_ns": 1797615943235972700
+    },
+    {
+      "file": "00046.parquet",
+      "rows": 59009,
+      "size_bytes": 4637584,
+      "modified_time_ns": 1797615943737008700
+    },
+    {
+      "file": "00047.parquet",
+      "rows": 60277,
+      "size_bytes": 4725162,
+      "modified_time_ns": 1797615944332411200
+    },
+    {
+      "file": "00048.parquet",
+      "rows": 56842,
+      "size_bytes": 4460190,
+      "modified_time_ns": 1797615944873179500
+    },
+    {
+      "file": "00049.parquet",
+      "rows": 56428,
+      "size_bytes": 4494678,
+      "modified_time_ns": 1797615945470885000
+    },
+    {
+      "file": "00050.parquet",
+      "rows": 55769,
+      "size_bytes": 4428202,
+      "modified_time_ns": 1797615949942162400
+    },
+    {
+      "file": "00051.parquet",
+      "rows": 5697,
+      "size_bytes": 548852,
+      "modified_time_ns": 1797615950874904300
+    },
+    {
+      "file": "00052.parquet",
+      "rows": 5290,
+      "size_bytes": 510837,
+      "modified_time_ns": 1797615951460162400
+    },
+    {
+      "file": "00053.parquet",
+      "rows": 56623,
+      "size_bytes": 4446730,
+      "modified_time_ns": 1797615952685909500
+    },
+    {
+      "file": "00054.parquet",
+      "rows": 62644,
+      "size_bytes": 4867260,
+      "modified_time_ns": 1797615953704589300
+    },
+    {
+      "file": "00055.parquet",
+      "rows": 66375,
+      "size_bytes": 5099192,
+      "modified_time_ns": 1797615954865208000
+    },
+    {
+      "file": "00056.parquet",
+      "rows": 66061,
+      "size_bytes": 5140040,
+      "modified_time_ns": 1797615956058940800
+    },
+    {
+      "file": "00057.parquet",
+      "rows": 64755,
+      "size_bytes": 5040581,
+      "modified_time_ns": 1797615957515487400
+    },
+    {
+      "file": "00058.parquet",
+      "rows": 6563,
+      "size_bytes": 610419,
+      "modified_time_ns": 1797615957906335700
+    },
+    {
+      "file": "00059.parquet",
+      "rows": 21646,
+      "size_bytes": 1891724,
+      "modified_time_ns": 1797615959139883600
+    },
+    {
+      "file": "00060.parquet",
+      "rows": 66076,
+      "size_bytes": 5133741,
+      "modified_time_ns": 1797615960805596900
+    },
+    {
+      "file": "00061.parquet",
+      "rows": 8573,
+      "size_bytes": 793398,
+      "modified_time_ns": 1797615961214786600
+    },
+    {
+      "file": "00062.parquet",
+      "rows": 25584,
+      "size_bytes": 2245753,
+      "modified_time_ns": 1797615961525511000
+    },
+    {
+      "file": "00063.parquet",
+      "rows": 68462,
+      "size_bytes": 5326088,
+      "modified_time_ns": 1797615962310328000
+    },
+    {
+      "file": "00064.parquet",
+      "rows": 70037,
+      "size_bytes": 5402256,
+      "modified_time_ns": 1797615963539709500
+    },
+    {
+      "file": "00065.parquet",
+      "rows": 68397,
+      "size_bytes": 5272944,
+      "modified_time_ns": 1797615964332339400
+    },
+    {
+      "file": "00066.parquet",
+      "rows": 69017,
+      "size_bytes": 5354951,
+      "modified_time_ns": 1797615965087653000
+    },
+    {
+      "file": "00067.parquet",
+      "rows": 68778,
+      "size_bytes": 5315467,
+      "modified_time_ns": 1797615965817533400
+    },
+    {
+      "file": "00068.parquet",
+      "rows": 7695,
+      "size_bytes": 724672,
+      "modified_time_ns": 1797615966356206700
+    },
+    {
+      "file": "00069.parquet",
+      "rows": 1378,
+      "size_bytes": 157626,
+      "modified_time_ns": 1797615966441315800
+    },
+    {
+      "file": "00070.parquet",
+      "rows": 49,
+      "size_bytes": 28993,
+      "modified_time_ns": 1797615966531967200
+    },
+    {
+      "file": "00071.parquet",
+      "rows": 14,
+      "size_bytes": 26107,
+      "modified_time_ns": 1797615966588036600
+    },
+    {
+      "file": "00072.parquet",
+      "rows": 37,
+      "size_bytes": 28400,
+      "modified_time_ns": 1797615966686950100
+    },
+    {
+      "file": "00073.parquet",
+      "rows": 79,
+      "size_bytes": 31856,
+      "modified_time_ns": 1797615966757486400
+    },
+    {
+      "file": "00074.parquet",
+      "rows": 128,
+      "size_bytes": 36210,
+      "modified_time_ns": 1797615966916099400
+    },
+    {
+      "file": "00075.parquet",
+      "rows": 58,
+      "size_bytes": 29947,
+      "modified_time_ns": 1797615966992383200
+    },
+    {
+      "file": "00076.parquet",
+      "rows": 32015,
+      "size_bytes": 2736017,
+      "modified_time_ns": 1797615968293646500
+    },
+    {
+      "file": "00077.parquet",
+      "rows": 71706,
+      "size_bytes": 5749979,
+      "modified_time_ns": 1797615968844294800
+    },
+    {
+      "file": "00078.parquet",
+      "rows": 71316,
+      "size_bytes": 5717980,
+      "modified_time_ns": 1797615969541846500
+    },
+    {
+      "file": "00079.parquet",
+      "rows": 71741,
+      "size_bytes": 5736642,
+      "modified_time_ns": 1797615970147305600
+    },
+    {
+      "file": "00080.parquet",
+      "rows": 70761,
+      "size_bytes": 5681206,
+      "modified_time_ns": 1797615970866139600
+    },
+    {
+      "file": "00081.parquet",
+      "rows": 8630,
+      "size_bytes": 841139,
+      "modified_time_ns": 1797615971041470900
+    },
+    {
+      "file": "00082.parquet",
+      "rows": 25667,
+      "size_bytes": 2317975,
+      "modified_time_ns": 1797615971301521900
+    },
+    {
+      "file": "00083.parquet",
+      "rows": 65850,
+      "size_bytes": 5259754,
+      "modified_time_ns": 1797615971916719400
+    },
+    {
+      "file": "00084.parquet",
+      "rows": 65604,
+      "size_bytes": 5079214,
+      "modified_time_ns": 1797615972439946100
+    },
+    {
+      "file": "00085.parquet",
+      "rows": 69041,
+      "size_bytes": 5374826,
+      "modified_time_ns": 1797615973037933500
+    },
+    {
+      "file": "00086.parquet",
+      "rows": 66696,
+      "size_bytes": 5200611,
+      "modified_time_ns": 1797615974014150000
+    },
+    {
+      "file": "00087.parquet",
+      "rows": 64350,
+      "size_bytes": 5049029,
+      "modified_time_ns": 1797615974656807700
+    },
+    {
+      "file": "00088.parquet",
+      "rows": 8124,
+      "size_bytes": 774315,
+      "modified_time_ns": 1797615974789268900
+    },
+    {
+      "file": "00089.parquet",
+      "rows": 23383,
+      "size_bytes": 2020009,
+      "modified_time_ns": 1797615975073828300
+    },
+    {
+      "file": "00090.parquet",
+      "rows": 62419,
+      "size_bytes": 4900912,
+      "modified_time_ns": 1797615975572647600
+    },
+    {
+      "file": "00091.parquet",
+      "rows": 69178,
+      "size_bytes": 5364836,
+      "modified_time_ns": 1797615976217663800
+    },
+    {
+      "file": "00092.parquet",
+      "rows": 8686,
+      "size_bytes": 813621,
+      "modified_time_ns": 1797615976421298800
+    },
+    {
+      "file": "00093.parquet",
+      "rows": 25450,
+      "size_bytes": 2162785,
+      "modified_time_ns": 1797615976682175500
+    },
+    {
+      "file": "00094.parquet",
+      "rows": 69037,
+      "size_bytes": 5322917,
+      "modified_time_ns": 1797615977267872400
+    },
+    {
+      "file": "00095.parquet",
+      "rows": 70301,
+      "size_bytes": 5466622,
+      "modified_time_ns": 1797615977814185300
+    },
+    {
+      "file": "00096.parquet",
+      "rows": 70214,
+      "size_bytes": 5440899,
+      "modified_time_ns": 1797615978412116700
+    },
+    {
+      "file": "00097.parquet",
+      "rows": 70894,
+      "size_bytes": 5522865,
+      "modified_time_ns": 1797615979132664500
+    },
+    {
+      "file": "00098.parquet",
+      "rows": 71187,
+      "size_bytes": 5514175,
+      "modified_time_ns": 1797615980427238200
+    },
+    {
+      "file": "00099.parquet",
+      "rows": 10842,
+      "size_bytes": 1019615,
+      "modified_time_ns": 1797615980607896100
+    },
+    {
+      "file": "00100.parquet",
+      "rows": 28128,
+      "size_bytes": 2415095,
+      "modified_time_ns": 1797615980933183000
+    },
+    {
+      "file": "00101.parquet",
+      "rows": 70430,
+      "size_bytes": 5456174,
+      "modified_time_ns": 1797615981955056200
+    },
+    {
+      "file": "00102.parquet",
+      "rows": 70262,
+      "size_bytes": 5433214,
+      "modified_time_ns": 1797615986469568100
+    },
+    {
+      "file": "00103.parquet",
+      "rows": 70535,
+      "size_bytes": 5436766,
+      "modified_time_ns": 1797615987819866600
+    },
+    {
+      "file": "00104.parquet",
+      "rows": 70644,
+      "size_bytes": 5469120,
+      "modified_time_ns": 1797615988846997600
+    },
+    {
+      "file": "00105.parquet",
+      "rows": 69821,
+      "size_bytes": 5416169,
+      "modified_time_ns": 1797615990028598000
+    },
+    {
+      "file": "00106.parquet",
+      "rows": 11877,
+      "size_bytes": 1085424,
+      "modified_time_ns": 1797615990469598300
+    },
+    {
+      "file": "00107.parquet",
+      "rows": 28196,
+      "size_bytes": 2446542,
+      "modified_time_ns": 1797615991363608700
+    },
+    {
+      "file": "00108.parquet",
+      "rows": 69909,
+      "size_bytes": 5432920,
+      "modified_time_ns": 1797615992243068300
+    },
+    {
+      "file": "00109.parquet",
+      "rows": 68205,
+      "size_bytes": 5234996,
+      "modified_time_ns": 1797615993208965700
+    },
+    {
+      "file": "00110.parquet",
+      "rows": 70803,
+      "size_bytes": 5485796,
+      "modified_time_ns": 1797615994438416800
+    },
+    {
+      "file": "00111.parquet",
+      "rows": 71248,
+      "size_bytes": 5504990,
+      "modified_time_ns": 1797615995431833300
+    },
+    {
+      "file": "00112.parquet",
+      "rows": 69874,
+      "size_bytes": 5439710,
+      "modified_time_ns": 1797615996363006100
+    },
+    {
+      "file": "00113.parquet",
+      "rows": 11141,
+      "size_bytes": 1043904,
+      "modified_time_ns": 1797615996694129100
+    },
+    {
+      "file": "00114.parquet",
+      "rows": 30429,
+      "size_bytes": 2638661,
+      "modified_time_ns": 1797615997074703200
+    },
+    {
+      "file": "00115.parquet",
+      "rows": 70902,
+      "size_bytes": 5470437,
+      "modified_time_ns": 1797615998074449200
+    },
+    {
+      "file": "00116.parquet",
+      "rows": 73182,
+      "size_bytes": 5610445,
+      "modified_time_ns": 1797615999044045800
+    },
+    {
+      "file": "00117.parquet",
+      "rows": 72268,
+      "size_bytes": 5618775,
+      "modified_time_ns": 1797615999691367000
+    },
+    {
+      "file": "00118.parquet",
+      "rows": 71573,
+      "size_bytes": 5574263,
+      "modified_time_ns": 1797616000527524700
+    },
+    {
+      "file": "00119.parquet",
+      "rows": 68943,
+      "size_bytes": 5387160,
+      "modified_time_ns": 1797616001125664800
+    },
+    {
+      "file": "00120.parquet",
+      "rows": 9334,
+      "size_bytes": 895519,
+      "modified_time_ns": 1797616001340156800
+    },
+    {
+      "file": "00121.parquet",
+      "rows": 63459,
+      "size_bytes": 5002503,
+      "modified_time_ns": 1797616001909558100
+    },
+    {
+      "file": "00122.parquet",
+      "rows": 63989,
+      "size_bytes": 5020962,
+      "modified_time_ns": 1797616002844436700
+    },
+    {
+      "file": "00123.parquet",
+      "rows": 64170,
+      "size_bytes": 5030848,
+      "modified_time_ns": 1797616003595328500
+    },
+    {
+      "file": "00124.parquet",
+      "rows": 8030,
+      "size_bytes": 748485,
+      "modified_time_ns": 1797616003744737800
+    },
+    {
+      "file": "00125.parquet",
+      "rows": 23407,
+      "size_bytes": 2054170,
+      "modified_time_ns": 1797616004044587200
+    },
+    {
+      "file": "00126.parquet",
+      "rows": 66599,
+      "size_bytes": 5162917,
+      "modified_time_ns": 1797616004897347600
+    },
+    {
+      "file": "00127.parquet",
+      "rows": 68414,
+      "size_bytes": 5308124,
+      "modified_time_ns": 1797616005745234100
+    },
+    {
+      "file": "00128.parquet",
+      "rows": 68804,
+      "size_bytes": 5335784,
+      "modified_time_ns": 1797616006432371100
+    },
+    {
+      "file": "00129.parquet",
+      "rows": 68681,
+      "size_bytes": 5353149,
+      "modified_time_ns": 1797616006970053100
+    },
+    {
+      "file": "00130.parquet",
+      "rows": 67166,
+      "size_bytes": 5254724,
+      "modified_time_ns": 1797616007560919000
+    },
+    {
+      "file": "00131.parquet",
+      "rows": 7759,
+      "size_bytes": 757258,
+      "modified_time_ns": 1797616007694793300
+    },
+    {
+      "file": "00132.parquet",
+      "rows": 25408,
+      "size_bytes": 2212927,
+      "modified_time_ns": 1797616007945418800
+    },
+    {
+      "file": "00133.parquet",
+      "rows": 67338,
+      "size_bytes": 5241676,
+      "modified_time_ns": 1797616008550113200
+    },
+    {
+      "file": "00134.parquet",
+      "rows": 69210,
+      "size_bytes": 5365628,
+      "modified_time_ns": 1797616009195548900
+    },
+    {
+      "file": "00135.parquet",
+      "rows": 67637,
+      "size_bytes": 5258445,
+      "modified_time_ns": 1797616009727014400
+    },
+    {
+      "file": "00136.parquet",
+      "rows": 69173,
+      "size_bytes": 5322827,
+      "modified_time_ns": 1797616010419183500
+    },
+    {
+      "file": "00137.parquet",
+      "rows": 68377,
+      "size_bytes": 5291270,
+      "modified_time_ns": 1797616011154404100
+    },
+    {
+      "file": "00138.parquet",
+      "rows": 7817,
+      "size_bytes": 750893,
+      "modified_time_ns": 1797616011784660200
+    },
+    {
+      "file": "00139.parquet",
+      "rows": 23194,
+      "size_bytes": 1998887,
+      "modified_time_ns": 1797616012160177600
+    },
+    {
+      "file": "00140.parquet",
+      "rows": 67893,
+      "size_bytes": 5267860,
+      "modified_time_ns": 1797616012693020000
+    },
+    {
+      "file": "00141.parquet",
+      "rows": 68793,
+      "size_bytes": 5385478,
+      "modified_time_ns": 1797616013245567100
+    },
+    {
+      "file": "00142.parquet",
+      "rows": 70077,
+      "size_bytes": 5446731,
+      "modified_time_ns": 1797616013761331700
+    },
+    {
+      "file": "00143.parquet",
+      "rows": 68738,
+      "size_bytes": 5336591,
+      "modified_time_ns": 1797616014842657200
+    },
+    {
+      "file": "00144.parquet",
+      "rows": 71348,
+      "size_bytes": 5469652,
+      "modified_time_ns": 1797616015452175900
+    },
+    {
+      "file": "00145.parquet",
+      "rows": 9870,
+      "size_bytes": 916186,
+      "modified_time_ns": 1797616015645982300
+    },
+    {
+      "file": "00146.parquet",
+      "rows": 28698,
+      "size_bytes": 2448271,
+      "modified_time_ns": 1797616015896032000
+    },
+    {
+      "file": "00147.parquet",
+      "rows": 70402,
+      "size_bytes": 5425124,
+      "modified_time_ns": 1797616016420061000
+    },
+    {
+      "file": "00148.parquet",
+      "rows": 69353,
+      "size_bytes": 5342644,
+      "modified_time_ns": 1797616017024097900
+    },
+    {
+      "file": "00149.parquet",
+      "rows": 68883,
+      "size_bytes": 5330061,
+      "modified_time_ns": 1797616017674024300
+    },
+    {
+      "file": "00150.parquet",
+      "rows": 68763,
+      "size_bytes": 5340762,
+      "modified_time_ns": 1797616021973067500
+    },
+    {
+      "file": "00151.parquet",
+      "rows": 16522,
+      "size_bytes": 1440247,
+      "modified_time_ns": 1797616022746929700
+    },
+    {
+      "file": "00152.parquet",
+      "rows": 59573,
+      "size_bytes": 4642312,
+      "modified_time_ns": 1797616023285331500
+    },
+    {
+      "file": "00153.parquet",
+      "rows": 63459,
+      "size_bytes": 4956916,
+      "modified_time_ns": 1797616023829722000
+    },
+    {
+      "file": "00154.parquet",
+      "rows": 64617,
+      "size_bytes": 5029616,
+      "modified_time_ns": 1797616024299250600
+    },
+    {
+      "file": "00155.parquet",
+      "rows": 12184,
+      "size_bytes": 1128421,
+      "modified_time_ns": 1797616024477685400
+    },
+    {
+      "file": "00156.parquet",
+      "rows": 61579,
+      "size_bytes": 4815964,
+      "modified_time_ns": 1797616025047997500
+    },
+    {
+      "file": "00157.parquet",
+      "rows": 7865,
+      "size_bytes": 754816,
+      "modified_time_ns": 1797616025299276600
+    },
+    {
+      "file": "00158.parquet",
+      "rows": 22431,
+      "size_bytes": 1977770,
+      "modified_time_ns": 1797616025540375400
+    },
+    {
+      "file": "00159.parquet",
+      "rows": 61888,
+      "size_bytes": 4865720,
+      "modified_time_ns": 1797616026049656900
+    },
+    {
+      "file": "00160.parquet",
+      "rows": 62524,
+      "size_bytes": 4927845,
+      "modified_time_ns": 1797616026588680900
+    },
+    {
+      "file": "00161.parquet",
+      "rows": 63701,
+      "size_bytes": 5013297,
+      "modified_time_ns": 1797616027079334700
+    },
+    {
+      "file": "00162.parquet",
+      "rows": 63020,
+      "size_bytes": 4938819,
+      "modified_time_ns": 1797616027597587500
+    },
+    {
+      "file": "00163.parquet",
+      "rows": 63770,
+      "size_bytes": 5005253,
+      "modified_time_ns": 1797616028063234100
+    },
+    {
+      "file": "00164.parquet",
+      "rows": 7932,
+      "size_bytes": 748829,
+      "modified_time_ns": 1797616028197776700
+    },
+    {
+      "file": "00165.parquet",
+      "rows": 23535,
+      "size_bytes": 2037314,
+      "modified_time_ns": 1797616028465962500
+    },
+    {
+      "file": "00166.parquet",
+      "rows": 60437,
+      "size_bytes": 4787638,
+      "modified_time_ns": 1797616029010168200
+    },
+    {
+      "file": "00167.parquet",
+      "rows": 61325,
+      "size_bytes": 4790350,
+      "modified_time_ns": 1797616029525221300
+    },
+    {
+      "file": "00168.parquet",
+      "rows": 62771,
+      "size_bytes": 4928201,
+      "modified_time_ns": 1797616030030043300
+    },
+    {
+      "file": "00169.parquet",
+      "rows": 11965,
+      "size_bytes": 1129714,
+      "modified_time_ns": 1797616030198496200
+    },
+    {
+      "file": "00170.parquet",
+      "rows": 60354,
+      "size_bytes": 4770343,
+      "modified_time_ns": 1797616031121121100
+    },
+    {
+      "file": "00171.parquet",
+      "rows": 7200,
+      "size_bytes": 683289,
+      "modified_time_ns": 1797616031554013300
+    },
+    {
+      "file": "00172.parquet",
+      "rows": 21876,
+      "size_bytes": 1933450,
+      "modified_time_ns": 1797616031811070800
+    },
+    {
+      "file": "00173.parquet",
+      "rows": 59388,
+      "size_bytes": 4707370,
+      "modified_time_ns": 1797616032342536300
+    },
+    {
+      "file": "00174.parquet",
+      "rows": 60455,
+      "size_bytes": 4759776,
+      "modified_time_ns": 1797616032839349800
+    },
+    {
+      "file": "00175.parquet",
+      "rows": 61030,
+      "size_bytes": 4841964,
+      "modified_time_ns": 1797616033285697400
+    },
+    {
+      "file": "00176.parquet",
+      "rows": 63485,
+      "size_bytes": 4988337,
+      "modified_time_ns": 1797616033980978800
+    },
+    {
+      "file": "00177.parquet",
+      "rows": 60796,
+      "size_bytes": 4775708,
+      "modified_time_ns": 1797616034548841500
+    },
+    {
+      "file": "00178.parquet",
+      "rows": 5695,
+      "size_bytes": 559129,
+      "modified_time_ns": 1797616034665847800
+    },
+    {
+      "file": "00179.parquet",
+      "rows": 19192,
+      "size_bytes": 1689849,
+      "modified_time_ns": 1797616034874307200
+    },
+    {
+      "file": "00180.parquet",
+      "rows": 57834,
+      "size_bytes": 4526738,
+      "modified_time_ns": 1797616035355607600
+    },
+    {
+      "file": "00181.parquet",
+      "rows": 60612,
+      "size_bytes": 4774902,
+      "modified_time_ns": 1797616035855166600
+    },
+    {
+      "file": "00182.parquet",
+      "rows": 68274,
+      "size_bytes": 5276428,
+      "modified_time_ns": 1797616036413315700
+    },
+    {
+      "file": "00183.parquet",
+      "rows": 8651,
+      "size_bytes": 808191,
+      "modified_time_ns": 1797616036549054700
+    },
+    {
+      "file": "00184.parquet",
+      "rows": 25829,
+      "size_bytes": 2193598,
+      "modified_time_ns": 1797616036799011500
+    },
+    {
+      "file": "00185.parquet",
+      "rows": 65995,
+      "size_bytes": 5059688,
+      "modified_time_ns": 1797616037605336500
+    },
+    {
+      "file": "00186.parquet",
+      "rows": 66121,
+      "size_bytes": 5094749,
+      "modified_time_ns": 1797616038187258800
+    },
+    {
+      "file": "00187.parquet",
+      "rows": 66081,
+      "size_bytes": 5092369,
+      "modified_time_ns": 1797616038791279700
+    },
+    {
+      "file": "00188.parquet",
+      "rows": 65729,
+      "size_bytes": 5088937,
+      "modified_time_ns": 1797616039806169200
+    },
+    {
+      "file": "00189.parquet",
+      "rows": 66034,
+      "size_bytes": 5123675,
+      "modified_time_ns": 1797616040544905900
+    },
+    {
+      "file": "00190.parquet",
+      "rows": 8100,
+      "size_bytes": 769427,
+      "modified_time_ns": 1797616040771883200
+    },
+    {
+      "file": "00191.parquet",
+      "rows": 25991,
+      "size_bytes": 2253912,
+      "modified_time_ns": 1797616041050114200
+    },
+    {
+      "file": "00192.parquet",
+      "rows": 56931,
+      "size_bytes": 4464338,
+      "modified_time_ns": 1797616041722123500
+    },
+    {
+      "file": "00193.parquet",
+      "rows": 60536,
+      "size_bytes": 4712132,
+      "modified_time_ns": 1797616042344890100
+    },
+    {
+      "file": "00194.parquet",
+      "rows": 61100,
+      "size_bytes": 4776105,
+      "modified_time_ns": 1797616042925647600
+    },
+    {
+      "file": "00195.parquet",
+      "rows": 60977,
+      "size_bytes": 4761811,
+      "modified_time_ns": 1797616043525393400
+    },
+    {
+      "file": "00196.parquet",
+      "rows": 61985,
+      "size_bytes": 4831567,
+      "modified_time_ns": 1797616044026923600
+    },
+    {
+      "file": "00197.parquet",
+      "rows": 9110,
+      "size_bytes": 840713,
+      "modified_time_ns": 1797616044326862800
+    },
+    {
+      "file": "00198.parquet",
+      "rows": 26253,
+      "size_bytes": 2275361,
+      "modified_time_ns": 1797616044575065600
+    },
+    {
+      "file": "00199.parquet",
+      "rows": 63703,
+      "size_bytes": 4950971,
+      "modified_time_ns": 1797616045075257900
+    },
+    {
+      "file": "00200.parquet",
+      "rows": 69082,
+      "size_bytes": 5293685,
+      "modified_time_ns": 1797616045622571200
+    },
+    {
+      "file": "00201.parquet",
+      "rows": 67898,
+      "size_bytes": 5242612,
+      "modified_time_ns": 1797616046347477000
+    },
+    {
+      "file": "00202.parquet",
+      "rows": 68167,
+      "size_bytes": 5316583,
+      "modified_time_ns": 1797616046923926600
+    },
+    {
+      "file": "00203.parquet",
+      "rows": 70232,
+      "size_bytes": 5433808,
+      "modified_time_ns": 1797616047701215200
+    },
+    {
+      "file": "00204.parquet",
+      "rows": 9133,
+      "size_bytes": 844625,
+      "modified_time_ns": 1797616047980644000
+    },
+    {
+      "file": "00205.parquet",
+      "rows": 26519,
+      "size_bytes": 2263311,
+      "modified_time_ns": 1797616048225558400
+    },
+    {
+      "file": "00206.parquet",
+      "rows": 68040,
+      "size_bytes": 5250832,
+      "modified_time_ns": 1797616048822501200
+    },
+    {
+      "file": "00207.parquet",
+      "rows": 70814,
+      "size_bytes": 5525338,
+      "modified_time_ns": 1797616049576782500
+    },
+    {
+      "file": "00208.parquet",
+      "rows": 60519,
+      "size_bytes": 4721073,
+      "modified_time_ns": 1797616050043951800
+    },
+    {
+      "file": "00209.parquet",
+      "rows": 4037,
+      "size_bytes": 389856,
+      "modified_time_ns": 1797616050151542900
+    },
+    {
+      "file": "00210.parquet",
+      "rows": 4482,
+      "size_bytes": 434662,
+      "modified_time_ns": 1797616050393085500
+    },
+    {
+      "file": "00211.parquet",
+      "rows": 4411,
+      "size_bytes": 438540,
+      "modified_time_ns": 1797616050651188600
+    },
+    {
+      "file": "00212.parquet",
+      "rows": 11095,
+      "size_bytes": 1003602,
+      "modified_time_ns": 1797616051157762700
+    },
+    {
+      "file": "00213.parquet",
+      "rows": 66408,
+      "size_bytes": 5114656,
+      "modified_time_ns": 1797616051725100800
+    },
+    {
+      "file": "00214.parquet",
+      "rows": 67096,
+      "size_bytes": 5157184,
+      "modified_time_ns": 1797616052355332700
+    },
+    {
+      "file": "00215.parquet",
+      "rows": 66618,
+      "size_bytes": 5153108,
+      "modified_time_ns": 1797616053073224200
+    },
+    {
+      "file": "00216.parquet",
+      "rows": 7781,
+      "size_bytes": 731779,
+      "modified_time_ns": 1797616057161175300
+    },
+    {
+      "file": "00217.parquet",
+      "rows": 23128,
+      "size_bytes": 1990799,
+      "modified_time_ns": 1797616058233682000
+    },
+    {
+      "file": "00218.parquet",
+      "rows": 67507,
+      "size_bytes": 5252803,
+      "modified_time_ns": 1797616059740444900
+    },
+    {
+      "file": "00219.parquet",
+      "rows": 67134,
+      "size_bytes": 5214700,
+      "modified_time_ns": 1797616060552550500
+    },
+    {
+      "file": "00220.parquet",
+      "rows": 67810,
+      "size_bytes": 5277860,
+      "modified_time_ns": 1797616061338404800
+    },
+    {
+      "file": "00221.parquet",
+      "rows": 68491,
+      "size_bytes": 5266636,
+      "modified_time_ns": 1797616062093306600
+    },
+    {
+      "file": "00222.parquet",
+      "rows": 67730,
+      "size_bytes": 5244822,
+      "modified_time_ns": 1797616062621530600
+    },
+    {
+      "file": "00223.parquet",
+      "rows": 7423,
+      "size_bytes": 711022,
+      "modified_time_ns": 1797616062758020700
+    },
+    {
+      "file": "00224.parquet",
+      "rows": 23579,
+      "size_bytes": 2053260,
+      "modified_time_ns": 1797616062997835500
+    },
+    {
+      "file": "00225.parquet",
+      "rows": 68418,
+      "size_bytes": 5320445,
+      "modified_time_ns": 1797616063499002100
+    },
+    {
+      "file": "00226.parquet",
+      "rows": 67653,
+      "size_bytes": 5185393,
+      "modified_time_ns": 1797616064000650800
+    },
+    {
+      "file": "00227.parquet",
+      "rows": 68128,
+      "size_bytes": 5256222,
+      "modified_time_ns": 1797616064709875700
+    },
+    {
+      "file": "00228.parquet",
+      "rows": 69052,
+      "size_bytes": 5345057,
+      "modified_time_ns": 1797616065275140400
+    },
+    {
+      "file": "00229.parquet",
+      "rows": 68314,
+      "size_bytes": 5258171,
+      "modified_time_ns": 1797616066093909500
+    },
+    {
+      "file": "00230.parquet",
+      "rows": 7203,
+      "size_bytes": 677465,
+      "modified_time_ns": 1797616066394135500
+    },
+    {
+      "file": "00231.parquet",
+      "rows": 24236,
+      "size_bytes": 2128318,
+      "modified_time_ns": 1797616066793846800
+    },
+    {
+      "file": "00232.parquet",
+      "rows": 66182,
+      "size_bytes": 5175228,
+      "modified_time_ns": 1797616067650237400
+    },
+    {
+      "file": "00233.parquet",
+      "rows": 65932,
+      "size_bytes": 5088884,
+      "modified_time_ns": 1797616068159801700
+    },
+    {
+      "file": "00234.parquet",
+      "rows": 70186,
+      "size_bytes": 5405463,
+      "modified_time_ns": 1797616068729549200
+    },
+    {
+      "file": "00235.parquet",
+      "rows": 67734,
+      "size_bytes": 5253319,
+      "modified_time_ns": 1797616069259837900
+    },
+    {
+      "file": "00236.parquet",
+      "rows": 67829,
+      "size_bytes": 5218015,
+      "modified_time_ns": 1797616069885422800
+    },
+    {
+      "file": "00237.parquet",
+      "rows": 7325,
+      "size_bytes": 709723,
+      "modified_time_ns": 1797616070106274000
+    },
+    {
+      "file": "00238.parquet",
+      "rows": 25363,
+      "size_bytes": 2203251,
+      "modified_time_ns": 1797616070347437900
+    },
+    {
+      "file": "00239.parquet",
+      "rows": 66517,
+      "size_bytes": 5165685,
+      "modified_time_ns": 1797616070919394800
+    },
+    {
+      "file": "00240.parquet",
+      "rows": 66825,
+      "size_bytes": 5154193,
+      "modified_time_ns": 1797616071528096800
+    },
+    {
+      "file": "00241.parquet",
+      "rows": 67086,
+      "size_bytes": 5159671,
+      "modified_time_ns": 1797616072091828600
+    },
+    {
+      "file": "00242.parquet",
+      "rows": 68586,
+      "size_bytes": 5306652,
+      "modified_time_ns": 1797616072933926500
+    },
+    {
+      "file": "00243.parquet",
+      "rows": 69800,
+      "size_bytes": 5421380,
+      "modified_time_ns": 1797616073500404700
+    },
+    {
+      "file": "00244.parquet",
+      "rows": 71552,
+      "size_bytes": 5525392,
+      "modified_time_ns": 1797616074245064500
+    },
+    {
+      "file": "00245.parquet",
+      "rows": 9946,
+      "size_bytes": 920657,
+      "modified_time_ns": 1797616074400888200
+    },
+    {
+      "file": "00246.parquet",
+      "rows": 26599,
+      "size_bytes": 2313235,
+      "modified_time_ns": 1797616074760664400
+    },
+    {
+      "file": "00247.parquet",
+      "rows": 71698,
+      "size_bytes": 5498402,
+      "modified_time_ns": 1797616075332594600
+    },
+    {
+      "file": "00248.parquet",
+      "rows": 70366,
+      "size_bytes": 5400515,
+      "modified_time_ns": 1797616075912215700
+    },
+    {
+      "file": "00249.parquet",
+      "rows": 69746,
+      "size_bytes": 5363491,
+      "modified_time_ns": 1797616076445470200
+    },
+    {
+      "file": "00250.parquet",
+      "rows": 69183,
+      "size_bytes": 5320163,
+      "modified_time_ns": 1797616076979921000
+    },
+    {
+      "file": "00251.parquet",
+      "rows": 72189,
+      "size_bytes": 5545604,
+      "modified_time_ns": 1797616077529791900
+    },
+    {
+      "file": "00252.parquet",
+      "rows": 10951,
+      "size_bytes": 1006530,
+      "modified_time_ns": 1797616077743654600
+    },
+    {
+      "file": "00253.parquet",
+      "rows": 27312,
+      "size_bytes": 2325871,
+      "modified_time_ns": 1797616078045542100
+    },
+    {
+      "file": "00254.parquet",
+      "rows": 71406,
+      "size_bytes": 5436439,
+      "modified_time_ns": 1797616078754242300
+    },
+    {
+      "file": "00255.parquet",
+      "rows": 71548,
+      "size_bytes": 5479518,
+      "modified_time_ns": 1797616079340232300
+    },
+    {
+      "file": "00256.parquet",
+      "rows": 73076,
+      "size_bytes": 5601348,
+      "modified_time_ns": 1797616079877478400
+    },
+    {
+      "file": "00257.parquet",
+      "rows": 73540,
+      "size_bytes": 5678855,
+      "modified_time_ns": 1797616080505983100
+    },
+    {
+      "file": "00258.parquet",
+      "rows": 71423,
+      "size_bytes": 5521893,
+      "modified_time_ns": 1797616081209448100
+    },
+    {
+      "file": "00259.parquet",
+      "rows": 13676,
+      "size_bytes": 1251937,
+      "modified_time_ns": 1797616081425353400
+    },
+    {
+      "file": "00260.parquet",
+      "rows": 25930,
+      "size_bytes": 2247230,
+      "modified_time_ns": 1797616081662107400
+    },
+    {
+      "file": "00261.parquet",
+      "rows": 69955,
+      "size_bytes": 5388976,
+      "modified_time_ns": 1797616082463514100
+    },
+    {
+      "file": "00262.parquet",
+      "rows": 76364,
+      "size_bytes": 5804688,
+      "modified_time_ns": 1797616083111693800
+    },
+    {
+      "file": "00263.parquet",
+      "rows": 76033,
+      "size_bytes": 5797727,
+      "modified_time_ns": 1797616083780563200
+    },
+    {
+      "file": "00264.parquet",
+      "rows": 73956,
+      "size_bytes": 5664743,
+      "modified_time_ns": 1797616084446190700
+    },
+    {
+      "file": "00265.parquet",
+      "rows": 58526,
+      "size_bytes": 4590160,
+      "modified_time_ns": 1797616085046343600
+    },
+    {
+      "file": "00266.parquet",
+      "rows": 5508,
+      "size_bytes": 531078,
+      "modified_time_ns": 1797616085288110100
+    },
+    {
+      "file": "00267.parquet",
+      "rows": 19222,
+      "size_bytes": 1649025,
+      "modified_time_ns": 1797616085593462200
+    },
+    {
+      "file": "00268.parquet",
+      "rows": 59888,
+      "size_bytes": 4615983,
+      "modified_time_ns": 1797616086302297600
+    },
+    {
+      "file": "00269.parquet",
+      "rows": 59895,
+      "size_bytes": 4659934,
+      "modified_time_ns": 1797616088122370600
+    },
+    {
+      "file": "00270.parquet",
+      "rows": 61668,
+      "size_bytes": 4809236,
+      "modified_time_ns": 1797616088678219800
+    },
+    {
+      "file": "00271.parquet",
+      "rows": 60320,
+      "size_bytes": 4737531,
+      "modified_time_ns": 1797616089146954700
+    },
+    {
+      "file": "00272.parquet",
+      "rows": 58904,
+      "size_bytes": 4572627,
+      "modified_time_ns": 1797616089632095000
+    },
+    {
+      "file": "00273.parquet",
+      "rows": 6021,
+      "size_bytes": 562628,
+      "modified_time_ns": 1797616091916799400
+    },
+    {
+      "file": "00274.parquet",
+      "rows": 13510,
+      "size_bytes": 1265294,
+      "modified_time_ns": 1797616092112957100
+    },
+    {
+      "file": "00275.parquet",
+      "rows": 27798,
+      "size_bytes": 2434702,
+      "modified_time_ns": 1797616092436411700
+    },
+    {
+      "file": "00276.parquet",
+      "rows": 68856,
+      "size_bytes": 5324796,
+      "modified_time_ns": 1797616092964215900
+    },
+    {
+      "file": "00277.parquet",
+      "rows": 71527,
+      "size_bytes": 5462092,
+      "modified_time_ns": 1797616093782345700
+    },
+    {
+      "file": "00278.parquet",
+      "rows": 72001,
+      "size_bytes": 5566599,
+      "modified_time_ns": 1797616094433292000
+    },
+    {
+      "file": "00279.parquet",
+      "rows": 71910,
+      "size_bytes": 5591035,
+      "modified_time_ns": 1797616094975993700
+    },
+    {
+      "file": "00280.parquet",
+      "rows": 71228,
+      "size_bytes": 5536278,
+      "modified_time_ns": 1797616095832273000
+    },
+    {
+      "file": "00281.parquet",
+      "rows": 11743,
+      "size_bytes": 1083745,
+      "modified_time_ns": 1797616096018576200
+    },
+    {
+      "file": "00282.parquet",
+      "rows": 29237,
+      "size_bytes": 2545047,
+      "modified_time_ns": 1797616096273089700
+    },
+    {
+      "file": "00283.parquet",
+      "rows": 73276,
+      "size_bytes": 5639574,
+      "modified_time_ns": 1797616096848000200
+    },
+    {
+      "file": "00284.parquet",
+      "rows": 61776,
+      "size_bytes": 4859422,
+      "modified_time_ns": 1797616097338708200
+    },
+    {
+      "file": "00285.parquet",
+      "rows": 59834,
+      "size_bytes": 4652538,
+      "modified_time_ns": 1797616097864314700
+    },
+    {
+      "file": "00286.parquet",
+      "rows": 61601,
+      "size_bytes": 4829481,
+      "modified_time_ns": 1797616098329282700
+    },
+    {
+      "file": "00287.parquet",
+      "rows": 61324,
+      "size_bytes": 4799230,
+      "modified_time_ns": 1797616098764559700
+    },
+    {
+      "file": "00288.parquet",
+      "rows": 6969,
+      "size_bytes": 648181,
+      "modified_time_ns": 1797616098914454400
+    },
+    {
+      "file": "00289.parquet",
+      "rows": 20846,
+      "size_bytes": 1842442,
+      "modified_time_ns": 1797616099186251500
+    },
+    {
+      "file": "00290.parquet",
+      "rows": 60119,
+      "size_bytes": 4719313,
+      "modified_time_ns": 1797616099683571500
+    },
+    {
+      "file": "00291.parquet",
+      "rows": 60806,
+      "size_bytes": 4761219,
+      "modified_time_ns": 1797616100133235200
+    },
+    {
+      "file": "00292.parquet",
+      "rows": 60305,
+      "size_bytes": 4748492,
+      "modified_time_ns": 1797616100633551600
+    },
+    {
+      "file": "00293.parquet",
+      "rows": 60339,
+      "size_bytes": 4739676,
+      "modified_time_ns": 1797616101164595300
+    },
+    {
+      "file": "00294.parquet",
+      "rows": 58845,
+      "size_bytes": 4619686,
+      "modified_time_ns": 1797616101647565500
+    },
+    {
+      "file": "00295.parquet",
+      "rows": 7349,
+      "size_bytes": 682487,
+      "modified_time_ns": 1797616101948697500
+    },
+    {
+      "file": "00296.parquet",
+      "rows": 24192,
+      "size_bytes": 2063727,
+      "modified_time_ns": 1797616102199773500
+    },
+    {
+      "file": "00297.parquet",
+      "rows": 61158,
+      "size_bytes": 4761290,
+      "modified_time_ns": 1797616102799786300
+    },
+    {
+      "file": "00298.parquet",
+      "rows": 60142,
+      "size_bytes": 4685648,
+      "modified_time_ns": 1797616103260625600
+    },
+    {
+      "file": "00299.parquet",
+      "rows": 61130,
+      "size_bytes": 4805649,
+      "modified_time_ns": 1797616103733998900
+    },
+    {
+      "file": "00300.parquet",
+      "rows": 60535,
+      "size_bytes": 4777269,
+      "modified_time_ns": 1797616104235193400
+    },
+    {
+      "file": "00301.parquet",
+      "rows": 60539,
+      "size_bytes": 4728652,
+      "modified_time_ns": 1797616104699095800
+    },
+    {
+      "file": "00302.parquet",
+      "rows": 7134,
+      "size_bytes": 678488,
+      "modified_time_ns": 1797616104833407100
+    },
+    {
+      "file": "00303.parquet",
+      "rows": 21545,
+      "size_bytes": 1864503,
+      "modified_time_ns": 1797616105099833100
+    },
+    {
+      "file": "00304.parquet",
+      "rows": 7004,
+      "size_bytes": 671796,
+      "modified_time_ns": 1797616105212167600
+    },
+    {
+      "file": "00305.parquet",
+      "rows": 21436,
+      "size_bytes": 1868791,
+      "modified_time_ns": 1797616105416307700
+    },
+    {
+      "file": "00306.parquet",
+      "rows": 57997,
+      "size_bytes": 4553165,
+      "modified_time_ns": 1797616105866222900
+    },
+    {
+      "file": "00307.parquet",
+      "rows": 58618,
+      "size_bytes": 4619011,
+      "modified_time_ns": 1797616106365166900
+    },
+    {
+      "file": "00308.parquet",
+      "rows": 59994,
+      "size_bytes": 4736209,
+      "modified_time_ns": 1797616106833852200
+    },
+    {
+      "file": "00309.parquet",
+      "rows": 60437,
+      "size_bytes": 4760053,
+      "modified_time_ns": 1797616107330268000
+    },
+    {
+      "file": "00310.parquet",
+      "rows": 61605,
+      "size_bytes": 4835861,
+      "modified_time_ns": 1797616107945749400
+    },
+    {
+      "file": "00311.parquet",
+      "rows": 9341,
+      "size_bytes": 878925,
+      "modified_time_ns": 1797616108439125500
+    },
+    {
+      "file": "00312.parquet",
+      "rows": 25972,
+      "size_bytes": 2227315,
+      "modified_time_ns": 1797616109321233100
+    },
+    {
+      "file": "00313.parquet",
+      "rows": 61110,
+      "size_bytes": 4773778,
+      "modified_time_ns": 1797616110090645500
+    },
+    {
+      "file": "00314.parquet",
+      "rows": 61365,
+      "size_bytes": 4838098,
+      "modified_time_ns": 1797616110950369000
+    },
+    {
+      "file": "00315.parquet",
+      "rows": 63439,
+      "size_bytes": 5000504,
+      "modified_time_ns": 1797616111722337700
+    },
+    {
+      "file": "00316.parquet",
+      "rows": 63080,
+      "size_bytes": 4912007,
+      "modified_time_ns": 1797616112749264900
+    },
+    {
+      "file": "00317.parquet",
+      "rows": 62538,
+      "size_bytes": 4890165,
+      "modified_time_ns": 1797616113378720000
+    },
+    {
+      "file": "00318.parquet",
+      "rows": 10090,
+      "size_bytes": 952306,
+      "modified_time_ns": 1797616113581762900
+    },
+    {
+      "file": "00319.parquet",
+      "rows": 26048,
+      "size_bytes": 2248049,
+      "modified_time_ns": 1797616115081226700
+    },
+    {
+      "file": "00320.parquet",
+      "rows": 62393,
+      "size_bytes": 4910292,
+      "modified_time_ns": 1797616116381415400
+    },
+    {
+      "file": "00321.parquet",
+      "rows": 63544,
+      "size_bytes": 4933563,
+      "modified_time_ns": 1797616117347415700
+    },
+    {
+      "file": "00322.parquet",
+      "rows": 62798,
+      "size_bytes": 4871958,
+      "modified_time_ns": 1797616119342824800
+    },
+    {
+      "file": "00323.parquet",
+      "rows": 65605,
+      "size_bytes": 5128406,
+      "modified_time_ns": 1797616120332008000
+    },
+    {
+      "file": "00324.parquet",
+      "rows": 64902,
+      "size_bytes": 5056616,
+      "modified_time_ns": 1797616121355756300
+    },
+    {
+      "file": "00325.parquet",
+      "rows": 8273,
+      "size_bytes": 782958,
+      "modified_time_ns": 1797616121827280200
+    },
+    {
+      "file": "00326.parquet",
+      "rows": 25123,
+      "size_bytes": 2153552,
+      "modified_time_ns": 1797616122355128300
+    },
+    {
+      "file": "00327.parquet",
+      "rows": 64605,
+      "size_bytes": 4995025,
+      "modified_time_ns": 1797616124699459200
+    },
+    {
+      "file": "00328.parquet",
+      "rows": 64946,
+      "size_bytes": 5023199,
+      "modified_time_ns": 1797616125430922800
+    },
+    {
+      "file": "00329.parquet",
+      "rows": 69685,
+      "size_bytes": 5306816,
+      "modified_time_ns": 1797616126177647200
+    },
+    {
+      "file": "00330.parquet",
+      "rows": 68968,
+      "size_bytes": 5304215,
+      "modified_time_ns": 1797616126809112500
+    },
+    {
+      "file": "00331.parquet",
+      "rows": 10256,
+      "size_bytes": 941387,
+      "modified_time_ns": 1797616127228587800
+    },
+    {
+      "file": "00332.parquet",
+      "rows": 5813,
+      "size_bytes": 554125,
+      "modified_time_ns": 1797616127862217000
+    },
+    {
+      "file": "00333.parquet",
+      "rows": 24413,
+      "size_bytes": 2096119,
+      "modified_time_ns": 1797616129087047100
+    }
+  ],
+  "grid": {
+    "size_degrees": 0.1,
+    "longitude_min": -8.5,
+    "longitude_max": 38.299999999999834,
+    "latitude_min": -6.7,
+    "latitude_max": 38.399999999999835,
+    "cell_assignment": "Existing 0.1-degree grid; left-closed bins, final edge included."
+  },
+  "spatial_metric_definitions": {
+    "EventCount": "Records with a valid start coordinate assigned to the start-coordinate cell.",
+    "StartEndpointCount": "Valid start-coordinate observations in the cell.",
+    "EndEndpointCount": "Valid end-coordinate observations in the cell.",
+    "RecordedDuration": "Nonnegative numeric DurationSeconds associated with valid start coordinates; outliers retained.",
+    "ObservedDateCount": "Distinct event-start dates with a valid start or end coordinate in the cell.",
+    "SourceReportCount": "Distinct source reports contributing at least one valid endpoint to the cell."
+  },
+  "temporal_bins": {
+    "daily": "Calendar-day bins [00:00, next 00:00), using naive timestamps from source data.",
+    "hourly": "Calendar-hour bins [hour start, next hour), using naive timestamps from source data.",
+    "EventStartCount": "Records with valid EventStartTimestamp in the bin.",
+    "ActiveEventCount": "Records with valid positive timestamp intervals overlapping the bin.",
+    "IntervalOverlapSeconds": "Sum of max(0, min(event_end, bin_end) - max(event_start, bin_start)) for valid positive intervals.",
+    "invalid_intervals": "Missing timestamps, negative intervals, and zero-length intervals are reported separately and excluded from active overlap.",
+    "HasSourceReport": "At least one source report has a valid event start date in the calendar date."
+  },
+  "event_value": {
+    "numeric_event_count": 16113728,
+    "missing_or_nonnumeric_event_count": 107,
+    "numeric_outside_0_29_count": 0,
+    "unit": "Unconfirmed; display as raw EventValue only."
+  },
+  "limitations": [
+    "Event records are not unique devices or unique outages; no device identifier exists.",
+    "No-event or unobserved cells/dates do not establish healthy coverage.",
+    "Recorded duration sums and interval overlap sums are record-based and may overlap; neither is unique outage time.",
+    "Coordinate anomaly flags are candidates for investigation, not confirmed GPS failures.",
+    "EventValue units remain unconfirmed; these aggregates do not interpret EventValue."
+  ],
+  "validation_totals": {
+    "input_records": 16113835,
+    "source_reports": 334,
+    "observed_start_dates": 334,
+    "grid_cells": 4034,
+    "grid_start_endpoints": 12710545,
+    "grid_end_endpoints": 16096862,
+    "high_cell_start_endpoints": 6152041,
+    "high_cell_end_endpoints": 7508535,
+    "valid_interval_overlap_seconds": 3413096523
+  }
+}

@@ -14,12 +14,13 @@ ANALYSIS = runpy.run_path(str(PROJECT_DIR / "src" / "05_temporal_analysis.py"))
 assign_grid_centers = ANALYSIS["assign_grid_centers"]
 cell_key = ANALYSIS["_cell_key"]
 increment_grouped = ANALYSIS["_increment_grouped"]
+GRID = runpy.run_path(str(PROJECT_DIR / "src" / "spatial_grid.py"))
 
 
 class SpatialTemporalAnalysisTests(unittest.TestCase):
     def test_grid_assignment_handles_edges_and_invalid_coordinates(self):
-        lon_edges = ANALYSIS["LON_EDGES"]
-        lat_edges = ANALYSIS["LAT_EDGES"]
+        lon_edges = GRID["LON_EDGES"]
+        lat_edges = GRID["LAT_EDGES"]
         inside, lon_center, lat_center = assign_grid_centers(
             [lon_edges[0], lon_edges[-1], lon_edges[-1] + 0.01, np.nan],
             [lat_edges[0], lat_edges[-1], 0.0, 0.0],

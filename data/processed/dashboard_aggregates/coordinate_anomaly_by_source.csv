@@ -1,0 +1,335 @@
+SourceFile,EventRecordCount,MissingStartCoordinateCount,MissingEndCoordinateCount,InvalidStartCoordinateCount,InvalidEndCoordinateCount,MalformedStartCoordinateCount,MalformedEndCoordinateCount,OutOfRangeStartCoordinateCount,OutOfRangeEndCoordinateCount,ValidStartOutsideGridCount,ValidEndOutsideGridCount,IdenticalValidEndpointCount
+Août 2023\Detailed Event Report 01-08.csv,57949,12533,2,12533,3,0,1,0,0,0,0,1626
+Août 2023\Detailed Event Report 02-08.csv,59449,12562,0,12563,1,1,1,0,0,0,0,1652
+Août 2023\Detailed Event Report 03-08.csv,57908,12320,0,12320,1,0,1,0,0,0,0,1651
+Août 2023\Detailed Event Report 04-08.csv,5762,1264,0,1264,0,0,0,0,0,0,0,158
+Août 2023\Detailed Event Report 05-08.csv,20182,4483,0,4484,0,1,0,0,0,0,0,538
+Août 2023\Detailed Event Report 06-08.csv,55891,12664,1,12664,1,0,0,0,0,0,0,1548
+Août 2023\Detailed Event Report 07-08.csv,56463,12613,1,12613,1,0,0,0,0,0,0,1627
+Août 2023\Detailed Event Report 08-08.csv,56823,12478,1,12479,3,1,2,0,0,0,0,1656
+Août 2023\Detailed Event Report 09-08.csv,56541,12408,1,12408,1,0,0,0,0,0,0,1502
+Août 2023\Detailed Event Report 10-08.csv,56678,12104,1,12104,1,0,0,0,0,0,0,1442
+Août 2023\Detailed Event Report 11-08.csv,6240,1234,0,1234,0,0,0,0,0,0,0,166
+Août 2023\Detailed Event Report 12-08.csv,19400,4157,0,4157,0,0,0,0,0,0,0,498
+Août 2023\Detailed Event Report 13-08.csv,55098,12338,1,12338,1,0,0,0,0,0,0,1497
+Août 2023\Detailed Event Report 14-08.csv,55646,12463,4,12463,5,0,1,0,0,0,0,1728
+Août 2023\Detailed Event Report 15-08.csv,56414,12475,0,12475,0,0,0,0,0,0,0,1621
+Août 2023\Detailed Event Report 16-08.csv,58121,12764,2,12764,2,0,0,0,0,0,0,1578
+Août 2023\Detailed Event Report 17-08.csv,57051,12383,17,12383,17,0,0,0,0,0,0,1464
+Août 2023\Detailed Event Report 18-08.csv,6486,1389,0,1389,0,0,0,0,0,0,0,198
+Août 2023\Detailed Event Report 19-08.csv,19733,4553,1,4553,1,0,0,0,0,0,0,577
+Août 2023\Detailed Event Report 20-08.csv,56335,12702,3,12702,3,0,0,0,0,0,0,1483
+Août 2023\Detailed Event Report 21-08.csv,56148,12742,2,12742,5,0,3,0,0,0,0,1658
+Août 2023\Detailed Event Report 22-08.csv,57091,12751,2,12751,2,0,0,0,0,0,0,1586
+Août 2023\Detailed Event Report 23-08.csv,57773,12762,1,12762,1,0,0,0,0,0,0,1413
+Août 2023\Detailed Event Report 24-08.csv,56139,12058,3,12059,3,1,0,0,0,0,0,1575
+Août 2023\Detailed Event Report 25-08.csv,7661,1613,0,1613,0,0,0,0,0,0,0,213
+Août 2023\Detailed Event Report 26-08.csv,21628,4654,0,4654,0,0,0,0,0,0,0,617
+Août 2023\Detailed Event Report 27-08.csv,56355,12856,1,12856,1,0,0,0,0,0,0,1614
+Août 2023\Detailed Event Report 28-08.csv,57930,13159,3,13159,3,0,0,0,0,0,0,1738
+Août 2023\Detailed Event Report 29-08.csv,58184,13149,2,13150,3,1,1,0,0,0,0,1684
+Août 2023\Detailed Event Report 30-08.csv,58371,13065,1,13065,1,0,0,0,0,0,0,1577
+Août 2023\Detailed Event Report 31-08.csv,56502,12542,3,12542,4,0,1,0,0,0,0,1466
+Avril 2023\Detailed Event Report 01-04-2023.csv,20604,4406,1,4406,1,0,0,0,0,0,0,579
+Avril 2023\Detailed Event Report 02-04-2023.csv,59194,12535,2,12535,2,0,0,0,0,0,0,1806
+Avril 2023\Detailed Event Report 03-04-2023.csv,59517,12741,2,12741,2,0,0,0,0,0,0,1782
+Avril 2023\Detailed Event Report 04-04-2023.csv,60112,12715,4,12716,4,1,0,0,0,0,0,1623
+Avril 2023\Detailed Event Report 05-04-2023.csv,59444,12939,0,12939,2,0,2,0,0,0,0,1705
+Avril 2023\Detailed Event Report 06-04-2023.csv,59597,12636,1,12636,3,0,2,0,0,0,0,1608
+Avril 2023\Detailed Event Report 07-04-2023.csv,6322,1238,1,1238,1,0,0,0,0,0,0,183
+Avril 2023\Detailed Event Report 08-04-2023.csv,19384,4248,0,4248,0,0,0,0,0,0,0,647
+Avril 2023\Detailed Event Report 09-04-2023.csv,60520,13276,4,13276,4,0,0,0,0,0,0,1795
+Avril 2023\Detailed Event Report 10-04-2023.csv,59840,12913,1,12913,2,0,1,0,0,0,0,1742
+Avril 2023\Detailed Event Report 11-04-2023.csv,57743,12816,2,12818,2,2,0,0,0,0,0,1464
+Avril 2023\Detailed Event Report 12-04-2023.csv,58701,12807,1,12808,1,1,0,0,0,0,0,1579
+Avril 2023\Detailed Event Report 13-04-2023.csv,58771,12826,0,12826,1,0,1,0,0,0,0,1776
+Avril 2023\Detailed Event Report 14-04-2023.csv,6010,1215,0,1215,0,0,0,0,0,0,0,169
+Avril 2023\Detailed Event Report 15-04-2023.csv,20246,4447,0,4447,0,0,0,0,0,0,0,631
+Avril 2023\Detailed Event Report 16-04-2023.csv,59009,12657,0,12657,0,0,0,0,0,0,0,1676
+Avril 2023\Detailed Event Report 17-04-2023.csv,60277,12934,1,12934,3,0,2,0,0,0,0,1752
+Avril 2023\Detailed Event Report 18-04-2023.csv,56842,12018,2,12018,2,0,0,0,0,0,0,1662
+Avril 2023\Detailed Event Report 19-04-2023.csv,56428,12014,0,12015,0,1,0,0,0,0,0,1660
+Avril 2023\Detailed Event Report 20-04-2023.csv,55769,12389,1,12389,2,0,1,0,0,0,0,1482
+Avril 2023\Detailed Event Report 21-04-2023.csv,5697,1254,0,1254,0,0,0,0,0,0,0,121
+Avril 2023\Detailed Event Report 22-04-2023.csv,5290,1082,0,1082,0,0,0,0,0,0,0,119
+Avril 2023\Detailed Event Report 23-04-2023.csv,56623,13281,0,13281,0,0,0,0,0,0,0,1470
+Avril 2023\Detailed Event Report 24-04-2023.csv,62644,14449,2,14449,2,0,0,0,0,0,0,1726
+Avril 2023\Detailed Event Report 25-04-2023.csv,66375,14929,1,14929,3,0,2,0,0,0,0,1898
+Avril 2023\Detailed Event Report 26-04-2023.csv,66061,14873,3,14873,4,0,1,0,0,0,0,1864
+Avril 2023\Detailed Event Report 27-04-2023.csv,64755,14434,0,14434,1,0,1,0,0,0,0,1664
+Avril 2023\Detailed Event Report 28-04-2023.csv,6563,1551,0,1551,0,0,0,0,0,0,0,175
+Avril 2023\Detailed Event Report 29-04-2023.csv,21646,4845,2,4845,2,0,0,0,0,0,0,697
+Avril 2023\Detailed Event Report 30-04-2023.csv,66076,14895,2,14895,2,0,0,0,0,0,0,1927
+Décembre 2023\Detailed Event Report 01-12.csv,8573,1692,9,1692,9,0,0,0,0,0,0,232
+Décembre 2023\Detailed Event Report 02-12.csv,25584,5116,5,5116,6,0,1,0,0,0,0,638
+Décembre 2023\Detailed Event Report 03-12.csv,68462,14452,141,14452,141,0,0,0,0,0,0,1959
+Décembre 2023\Detailed Event Report 04-12.csv,70037,14335,134,14336,134,1,0,0,0,0,0,1995
+Décembre 2023\Detailed Event Report 05-12.csv,68397,14070,123,14071,123,1,0,0,0,0,0,1767
+Décembre 2023\Detailed Event Report 06-12.csv,69017,13782,173,13782,173,0,0,0,0,0,0,1627
+Décembre 2023\Detailed Event Report 07-12.csv,68778,13716,198,13716,198,0,0,0,0,0,0,1765
+Décembre 2023\Detailed Event Report 08-12.csv,7695,1565,6,1565,6,0,0,0,0,0,0,198
+Décembre 2023\Detailed Event Report 09-12.csv,1378,265,0,265,0,0,0,0,0,0,0,40
+Décembre 2023\Detailed Event Report 10-12.csv,49,43,0,43,0,0,0,0,0,0,0,1
+Décembre 2023\Detailed Event Report 11-12.csv,14,12,0,12,0,0,0,0,0,0,0,0
+Décembre 2023\Detailed Event Report 12-12.csv,37,25,0,25,0,0,0,0,0,0,0,2
+Décembre 2023\Detailed Event Report 13-12.csv,79,67,0,67,0,0,0,0,0,0,0,1
+Décembre 2023\Detailed Event Report 14-12.csv,128,77,0,77,0,0,0,0,0,0,0,14
+Décembre 2023\Detailed Event Report 16-12.csv,58,38,0,38,0,0,0,0,0,0,0,6
+Décembre 2023\Detailed Event Report 17-12.csv,32015,3520,108,3520,108,0,0,0,0,0,0,888
+Décembre 2023\Detailed Event Report 18-12.csv,71706,7009,188,7011,188,2,0,0,0,0,0,2416
+Décembre 2023\Detailed Event Report 19-12.csv,71316,7224,197,7224,201,0,4,0,0,0,0,2428
+Décembre 2023\Detailed Event Report 20-12.csv,71741,7250,240,7250,240,0,0,0,0,0,0,2490
+Décembre 2023\Detailed Event Report 21-12.csv,70761,7271,232,7272,232,1,0,0,0,0,0,2275
+Décembre 2023\Detailed Event Report 22-12.csv,8630,788,4,788,4,0,0,0,0,0,0,315
+Décembre 2023\Detailed Event Report 23-12.csv,25667,2652,27,2652,27,0,0,0,0,0,0,740
+Décembre 2023\Detailed Event Report 24-12.csv,65850,9626,179,9626,180,0,1,0,0,0,0,1763
+Décembre 2023\Detailed Event Report 25-12.csv,65604,13940,155,13941,156,1,1,0,0,0,0,1864
+Décembre 2023\Detailed Event Report 26-12.csv,69041,14162,158,14163,159,1,1,0,0,0,0,1948
+Décembre 2023\Detailed Event Report 27-12.csv,66696,13847,177,13847,177,0,0,0,0,0,0,1780
+Décembre 2023\Detailed Event Report 28-12.csv,64350,13345,105,13345,105,0,0,0,0,0,0,1675
+Décembre 2023\Detailed Event Report 29-12.csv,8124,1520,1,1520,1,0,0,0,0,0,0,198
+Décembre 2023\Detailed Event Report 30-12.csv,23383,4878,4,4879,5,1,1,0,0,0,0,641
+Décembre 2023\Detailed Event Report 31-12.csv,62419,13406,104,13406,104,0,0,0,0,0,0,1614
+Février 2024\Detailed Event Report01-02-2024.csv,69178,14253,203,14254,204,1,1,0,0,0,0,1785
+Février 2024\Detailed Event Report02-02-2024.csv,8686,1726,0,1726,0,0,0,0,0,0,0,207
+Février 2024\Detailed Event Report03-02-2024.csv,25450,5322,11,5323,11,1,0,0,0,0,0,726
+Février 2024\Detailed Event Report04-02-2024.csv,69037,14369,215,14370,216,1,1,0,0,0,0,1869
+Février 2024\Detailed Event Report05-02-2024.csv,70301,14597,208,14598,208,1,0,0,0,0,0,1929
+Février 2024\Detailed Event Report06-02-2024.csv,70214,14430,182,14432,183,2,1,0,0,0,0,1903
+Février 2024\Detailed Event Report07-02-2024.csv,70894,14581,192,14581,192,0,0,0,0,0,0,1947
+Février 2024\Detailed Event Report08-02-2024.csv,71187,14518,186,14518,186,0,0,0,0,0,0,1971
+Février 2024\Detailed Event Report09-02-2024.csv,10842,1991,12,1991,12,0,0,0,0,0,0,285
+Février 2024\Detailed Event Report10-02-2024.csv,28128,5438,13,5438,14,0,1,0,0,0,0,786
+Février 2024\Detailed Event Report11-02-2024.csv,70430,14814,158,14815,158,1,0,0,0,0,0,2095
+Février 2024\Detailed Event Report12-02-2024.csv,70262,14356,174,14356,175,0,1,0,0,0,0,1915
+Février 2024\Detailed Event Report13-02-2024.csv,70535,14889,157,14889,157,0,0,0,0,0,0,1983
+Février 2024\Detailed Event Report14-02-2024.csv,70644,14859,167,14860,167,1,0,0,0,0,0,2025
+Février 2024\Detailed Event Report15-02-2024.csv,69821,14607,144,14607,144,0,0,0,0,0,0,1964
+Février 2024\Detailed Event Report16-02-2024.csv,11877,2332,22,2332,22,0,0,0,0,0,0,392
+Février 2024\Detailed Event Report17-02-2024.csv,28196,5344,9,5344,9,0,0,0,0,0,0,837
+Février 2024\Detailed Event Report18-02-2024.csv,69909,14607,191,14607,191,0,0,0,0,0,0,1972
+Février 2024\Detailed Event Report19-02-2024.csv,68205,14683,191,14684,191,1,0,0,0,0,0,1921
+Février 2024\Detailed Event Report20-02-2024.csv,70803,14529,172,14530,173,1,1,0,0,0,0,1955
+Février 2024\Detailed Event Report21-02-2024.csv,71248,14717,191,14717,191,0,0,0,0,0,0,1953
+Février 2024\Detailed Event Report22-02-2024.csv,69874,13832,176,13834,177,2,1,0,0,0,0,1993
+Février 2024\Detailed Event Report23-02-2024.csv,11141,2030,17,2030,17,0,0,0,0,0,0,324
+Février 2024\Detailed Event Report24-02-2024.csv,30429,5478,9,5479,9,1,0,0,0,0,0,897
+Février 2024\Detailed Event Report25-02-2024.csv,70902,14155,180,14155,180,0,0,0,0,0,0,2196
+Février 2024\Detailed Event Report26-02-2024.csv,73182,15447,186,15447,186,0,0,0,0,0,0,2241
+Février 2024\Detailed Event Report27-02-2024.csv,72268,14596,152,14597,152,1,0,0,0,0,0,2126
+Février 2024\Detailed Event Report28-02-2024.csv,71573,13912,202,13912,202,0,0,0,0,0,0,1975
+Février 2024\Detailed Event Report29-02-2024.csv,68943,13418,176,13419,176,1,0,0,0,0,0,2121
+Janvier 2024\Detailed Event Report01-01-2024.csv,9334,1808,9,1808,9,0,0,0,0,0,0,266
+Janvier 2024\Detailed Event Report02-01-2024.csv,63459,13327,148,13328,148,1,0,0,0,0,0,1706
+Janvier 2024\Detailed Event Report03-01-2024.csv,63989,13246,155,13247,156,1,1,0,0,0,0,1856
+Janvier 2024\Detailed Event Report04-01-2024.csv,64170,13499,165,13501,166,2,1,0,0,0,0,1724
+Janvier 2024\Detailed Event Report05-01-2024.csv,8030,1658,1,1658,1,0,0,0,0,0,0,196
+Janvier 2024\Detailed Event Report06-01-2024.csv,23407,4544,8,4545,8,1,0,0,0,0,0,740
+Janvier 2024\Detailed Event Report07-01-2024.csv,66599,13603,162,13603,163,0,1,0,0,0,0,1881
+Janvier 2024\Detailed Event Report08-01-2024.csv,68414,13786,173,13786,173,0,0,0,0,0,0,2019
+Janvier 2024\Detailed Event Report09-01-2024.csv,68804,13846,167,13846,167,0,0,0,0,0,0,1871
+Janvier 2024\Detailed Event Report10-01-2024.csv,68681,13668,138,13668,138,0,0,0,0,0,0,1924
+Janvier 2024\Detailed Event Report11-01-2024.csv,67166,13588,146,13590,146,2,0,0,0,0,0,1860
+Janvier 2024\Detailed Event Report12-01-2024.csv,7759,1362,5,1362,5,0,0,0,0,0,0,159
+Janvier 2024\Detailed Event Report13-01-2024.csv,25408,5239,20,5239,20,0,0,0,0,0,0,709
+Janvier 2024\Detailed Event Report14-01-2024.csv,67338,14378,117,14379,118,1,1,0,0,0,0,1878
+Janvier 2024\Detailed Event Report15-01-2024.csv,69210,14823,151,14823,152,0,1,0,0,0,0,2046
+Janvier 2024\Detailed Event Report16-01-2024.csv,67637,14471,111,14472,111,1,0,0,0,0,0,1986
+Janvier 2024\Detailed Event Report17-01-2024.csv,69173,14730,137,14732,137,2,0,0,0,0,0,2040
+Janvier 2024\Detailed Event Report18-01-2024.csv,68377,14309,193,14310,194,1,1,0,0,0,0,1975
+Janvier 2024\Detailed Event Report19-01-2024.csv,7817,1477,7,1477,7,0,0,0,0,0,0,213
+Janvier 2024\Detailed Event Report20-01-2024.csv,23194,4622,2,4622,2,0,0,0,0,0,0,678
+Janvier 2024\Detailed Event Report21-01-2024.csv,67893,13965,143,13965,144,0,1,0,0,0,0,1985
+Janvier 2024\Detailed Event Report22-01-2024.csv,68793,14036,160,14036,160,0,0,0,0,0,0,1905
+Janvier 2024\Detailed Event Report23-01-2024.csv,70077,14272,176,14273,177,1,1,0,0,0,0,1979
+Janvier 2024\Detailed Event Report24-01-2024.csv,68738,14291,182,14294,183,3,1,0,0,0,0,2102
+Janvier 2024\Detailed Event Report25-01-2024.csv,71348,15261,146,15261,148,0,2,0,0,0,0,2129
+Janvier 2024\Detailed Event Report26-01-2024.csv,9870,2042,11,2042,11,0,0,0,0,0,0,234
+Janvier 2024\Detailed Event Report27-01-2024.csv,28698,5965,2,5965,3,0,1,0,0,0,0,964
+Janvier 2024\Detailed Event Report28-01-2024.csv,70402,14890,170,14890,170,0,0,0,0,0,0,2051
+Janvier 2024\Detailed Event Report29-01-2024.csv,69353,14769,188,14769,189,0,1,0,0,0,0,1914
+Janvier 2024\Detailed Event Report30-01-2024.csv,68883,14606,152,14607,152,1,0,0,0,0,0,1798
+Janvier 2024\Detailed Event Report31-01-2024.csv,68763,14553,181,14554,181,1,0,0,0,0,0,1782
+Juillet 2023\Detailed Event Report 01-07-2023.csv,16522,3838,0,3838,0,0,0,0,0,0,0,485
+Juillet 2023\Detailed Event Report 02-07-2023.csv,59573,13441,1,13441,1,0,0,0,0,0,0,1758
+Juillet 2023\Detailed Event Report 03-07-2023.csv,63459,13872,0,13872,1,0,1,0,0,0,0,1781
+Juillet 2023\Detailed Event Report 04-07-2023.csv,64617,14016,4,14016,5,0,1,0,0,0,0,1838
+Juillet 2023\Detailed Event Report 05-07-2023.csv,12184,2484,0,2484,0,0,0,0,0,0,0,407
+Juillet 2023\Detailed Event Report 06-07-2023.csv,61579,13391,5,13391,5,0,0,0,0,0,0,1903
+Juillet 2023\Detailed Event Report 07-07-2023.csv,7865,1443,0,1443,0,0,0,0,0,0,0,248
+Juillet 2023\Detailed Event Report 08-07-2023.csv,22431,4632,0,4632,0,0,0,0,0,0,0,792
+Juillet 2023\Detailed Event Report 09-07-2023.csv,61888,12946,1,12946,2,0,1,0,0,0,0,1829
+Juillet 2023\Detailed Event Report 10-07-2023.csv,62524,12829,3,12829,4,0,1,0,0,0,0,1832
+Juillet 2023\Detailed Event Report 11-07-2023.csv,63701,13113,2,13113,3,0,1,0,0,0,0,1755
+Juillet 2023\Detailed Event Report 12-07-2023.csv,63020,12890,4,12891,6,1,2,0,0,0,0,2033
+Juillet 2023\Detailed Event Report 13-07-2023.csv,63770,12859,0,12860,2,1,2,0,0,0,0,1905
+Juillet 2023\Detailed Event Report 14-07-2023.csv,7932,1553,0,1553,0,0,0,0,0,0,0,190
+Juillet 2023\Detailed Event Report 15-07-2023.csv,23535,4764,3,4765,3,1,0,0,0,0,0,739
+Juillet 2023\Detailed Event Report 16-07-2023.csv,60437,12700,1,12700,1,0,0,0,0,0,0,1778
+Juillet 2023\Detailed Event Report 17-07-2023.csv,61325,12497,2,12497,2,0,0,0,0,0,0,1948
+Juillet 2023\Detailed Event Report 18-07-2023.csv,62771,12736,2,12737,3,1,1,0,0,0,0,1873
+Juillet 2023\Detailed Event Report 19-07-2023.csv,11965,2494,1,2494,1,0,0,0,0,0,0,330
+Juillet 2023\Detailed Event Report 20-07-2023.csv,60354,12360,1,12361,1,1,0,0,0,0,0,1704
+Juillet 2023\Detailed Event Report 21-07-2023.csv,7200,1358,0,1358,0,0,0,0,0,0,0,266
+Juillet 2023\Detailed Event Report 22-07-2023.csv,21876,4248,1,4248,1,0,0,0,0,0,0,734
+Juillet 2023\Detailed Event Report 23-07-2023.csv,59388,12220,1,12221,1,1,0,0,0,0,0,1808
+Juillet 2023\Detailed Event Report 24-07-2023.csv,60455,12303,3,12303,4,0,1,0,0,0,0,1980
+Juillet 2023\Detailed Event Report 25-07-2023.csv,61030,12740,1,12741,2,1,1,0,0,0,0,1699
+Juillet 2023\Detailed Event Report 26-07-2023.csv,63485,13497,0,13497,0,0,0,0,0,0,0,2020
+Juillet 2023\Detailed Event Report 27-07-2023.csv,60796,12532,2,12532,2,0,0,0,0,0,0,1645
+Juillet 2023\Detailed Event Report 28-07-2023.csv,5695,1162,0,1162,0,0,0,0,0,0,0,162
+Juillet 2023\Detailed Event Report 29-07-2023.csv,19192,4121,1,4121,1,0,0,0,0,0,0,574
+Juillet 2023\Detailed Event Report 30-07-2023.csv,57834,12622,1,12622,1,0,0,0,0,0,0,1685
+Juillet 2023\Detailed Event Report 31-07-2023.csv,60612,13128,1,13129,1,1,0,0,0,0,0,1739
+Juin 2023\Detailed Event Report 01-06-2023.csv,68274,15041,0,15042,0,1,0,0,0,0,0,1981
+Juin 2023\Detailed Event Report 02-06-2023.csv,8651,1616,1,1616,1,0,0,0,0,0,0,401
+Juin 2023\Detailed Event Report 03-06-2023.csv,25829,5362,0,5362,0,0,0,0,0,0,0,785
+Juin 2023\Detailed Event Report 04-06-2023.csv,65995,14993,4,14993,4,0,0,0,0,0,0,1778
+Juin 2023\Detailed Event Report 05-06-2023.csv,66121,15071,2,15071,3,0,1,0,0,0,0,1820
+Juin 2023\Detailed Event Report 06-06-2023.csv,66081,14837,2,14837,3,0,1,0,0,0,0,1973
+Juin 2023\Detailed Event Report 07-06-2023.csv,65729,14834,3,14834,4,0,1,0,0,0,0,1924
+Juin 2023\Detailed Event Report 08-06-2023.csv,66034,14281,2,14281,2,0,0,0,0,0,0,2098
+Juin 2023\Detailed Event Report 09-06-2023.csv,8100,1610,1,1610,1,0,0,0,0,0,0,315
+Juin 2023\Detailed Event Report 10-06-2023.csv,25991,5428,1,5428,1,0,0,0,0,0,0,867
+Juin 2023\Detailed Event Report 11-06-2023.csv,56931,14792,6,14793,7,1,1,0,0,0,0,1578
+Juin 2023\Detailed Event Report 12-06-2023.csv,60536,14788,6,14788,6,0,0,0,0,0,0,1785
+Juin 2023\Detailed Event Report 13-06-2023.csv,61100,14725,4,14726,4,1,0,0,0,0,0,1784
+Juin 2023\Detailed Event Report 14-06-2023.csv,60977,14721,5,14721,5,0,0,0,0,0,0,1657
+Juin 2023\Detailed Event Report 15-06-2023.csv,61985,14731,2,14731,2,0,0,0,0,0,0,1686
+Juin 2023\Detailed Event Report 16-06-2023.csv,9110,1941,1,1941,1,0,0,0,0,0,0,276
+Juin 2023\Detailed Event Report 17-06-2023.csv,26253,5837,2,5837,2,0,0,0,0,0,0,698
+Juin 2023\Detailed Event Report 18-06-2023.csv,63703,14197,4,14197,5,0,1,0,0,0,0,1886
+Juin 2023\Detailed Event Report 19-06-2023.csv,69082,15544,0,15545,0,1,0,0,0,1,0,2036
+Juin 2023\Detailed Event Report 20-06-2023.csv,67898,14880,3,14880,3,0,0,0,0,0,0,2058
+Juin 2023\Detailed Event Report 21-06-2023.csv,68167,14641,4,14641,4,0,0,0,0,0,0,2000
+Juin 2023\Detailed Event Report 22-06-2023.csv,70232,14500,2,14500,2,0,0,0,0,0,0,2129
+Juin 2023\Detailed Event Report 23-06-2023.csv,9133,1804,1,1804,1,0,0,0,0,0,0,199
+Juin 2023\Detailed Event Report 24-06-2023.csv,26519,5619,1,5619,3,0,2,0,0,0,0,829
+Juin 2023\Detailed Event Report 25-06-2023.csv,68040,14699,4,14699,4,0,0,0,0,0,0,1962
+Juin 2023\Detailed Event Report 26-06-2023.csv,70814,15202,0,15203,2,1,2,0,0,0,0,1834
+Juin 2023\Detailed Event Report 27-06-2023.csv,60519,13374,1,13375,2,1,1,0,0,0,0,1601
+Juin 2023\Detailed Event Report 28-06-2023.csv,4037,1199,0,1199,0,0,0,0,0,0,0,123
+Juin 2023\Detailed Event Report 29-06-2023.csv,4482,1089,0,1089,0,0,0,0,0,0,0,113
+Juin 2023\Detailed Event Report 30-06-2023.csv,4411,1016,0,1016,0,0,0,0,0,0,0,136
+Mai 2023\Detailed Event Report 01-05-2023.csv,11095,2722,1,2722,1,0,0,0,0,0,0,358
+Mai 2023\Detailed Event Report 02-05-2023.csv,66408,14618,6,14618,6,0,0,0,0,0,0,1793
+Mai 2023\Detailed Event Report 03-05-2023.csv,67096,14815,0,14815,0,0,0,0,0,0,0,2032
+Mai 2023\Detailed Event Report 04-05-2023.csv,66618,14520,0,14520,2,0,2,0,0,0,0,1892
+Mai 2023\Detailed Event Report 05-05-2023.csv,7781,1627,0,1627,0,0,0,0,0,0,0,232
+Mai 2023\Detailed Event Report 06-05-2023.csv,23128,4836,2,4836,2,0,0,0,0,0,0,798
+Mai 2023\Detailed Event Report 07-05-2023.csv,67507,14790,3,14791,4,1,1,0,0,0,0,2032
+Mai 2023\Detailed Event Report 08-05-2023.csv,67134,14695,1,14695,2,0,1,0,0,0,0,1848
+Mai 2023\Detailed Event Report 09-05-2023.csv,67810,14798,1,14799,1,1,0,0,0,0,0,1905
+Mai 2023\Detailed Event Report 10-05-2023.csv,68491,14993,1,14993,1,0,0,0,0,0,0,1835
+Mai 2023\Detailed Event Report 11-05-2023.csv,67730,14381,1,14381,1,0,0,0,0,0,0,1995
+Mai 2023\Detailed Event Report 12-05-2023.csv,7423,1497,0,1497,0,0,0,0,0,0,0,231
+Mai 2023\Detailed Event Report 13-05-2023.csv,23579,5015,0,5015,0,0,0,0,0,0,0,734
+Mai 2023\Detailed Event Report 14-05-2023.csv,68418,14731,4,14733,4,2,0,0,0,0,0,1993
+Mai 2023\Detailed Event Report 15-05-2023.csv,67653,14709,1,14710,1,1,0,0,0,0,0,2020
+Mai 2023\Detailed Event Report 16-05-2023.csv,68128,15084,1,15084,2,0,1,0,0,0,0,1797
+Mai 2023\Detailed Event Report 17-05-2023.csv,69052,14761,5,14761,5,0,0,0,0,0,0,2070
+Mai 2023\Detailed Event Report 18-05-2023.csv,68314,14547,3,14547,4,0,1,0,0,0,0,1945
+Mai 2023\Detailed Event Report 19-05-2023.csv,7203,1429,0,1429,0,0,0,0,0,0,0,311
+Mai 2023\Detailed Event Report 20-05-2023.csv,24236,4812,0,4812,0,0,0,0,0,0,0,849
+Mai 2023\Detailed Event Report 21-05-2023.csv,66182,14879,2,14879,2,0,0,0,0,0,0,1803
+Mai 2023\Detailed Event Report 22-05-2023.csv,65932,14807,1,14807,1,0,0,0,0,0,0,1868
+Mai 2023\Detailed Event Report 23-05-2023.csv,70186,15855,3,15855,4,0,1,0,0,0,0,1998
+Mai 2023\Detailed Event Report 24-05-2023.csv,67734,14868,3,14868,3,0,0,0,0,0,0,1896
+Mai 2023\Detailed Event Report 25-05-2023.csv,67829,14944,1,14945,1,1,0,0,0,0,0,1920
+Mai 2023\Detailed Event Report 26-05-2023.csv,7325,1464,0,1464,0,0,0,0,0,0,0,257
+Mai 2023\Detailed Event Report 27-05-2023.csv,25363,5171,1,5171,1,0,0,0,0,0,0,926
+Mai 2023\Detailed Event Report 28-05-2023.csv,66517,14820,0,14820,0,0,0,0,0,0,0,1944
+Mai 2023\Detailed Event Report 29-05-2023.csv,66825,14892,2,14892,3,0,1,0,0,0,0,2003
+Mai 2023\Detailed Event Report 30-05-2023.csv,67086,15329,3,15329,5,0,2,0,0,0,0,2003
+Mai 2023\Detailed Event Report 31-05-2023.csv,68586,15222,2,15222,2,0,0,0,0,0,0,1891
+Mars 2023\Detailed Event Report 01-03-2023.csv,69800,14573,4,14573,4,0,0,0,0,0,0,2072
+Mars 2023\Detailed Event Report 02-03-2023.csv,71552,14446,3,14448,3,2,0,0,0,0,0,2016
+Mars 2023\Detailed Event Report 03-03-2023.csv,9946,1994,0,1994,0,0,0,0,0,0,0,330
+Mars 2023\Detailed Event Report 04-03-2023.csv,26599,5235,0,5235,0,0,0,0,0,0,0,853
+Mars 2023\Detailed Event Report 05-03-2023.csv,71698,15161,1,15161,3,0,2,0,0,0,0,2086
+Mars 2023\Detailed Event Report 06-03-2023.csv,70366,14944,3,14946,3,2,0,0,0,0,0,2199
+Mars 2023\Detailed Event Report 07-03-2023.csv,69746,14703,3,14703,3,0,0,0,0,0,0,2121
+Mars 2023\Detailed Event Report 08-03-2023.csv,69183,14988,0,14988,0,0,0,0,0,0,0,2114
+Mars 2023\Detailed Event Report 09-03-2023.csv,72189,15135,2,15136,2,1,0,0,0,0,0,2117
+Mars 2023\Detailed Event Report 10-03-2023.csv,10951,2191,0,2191,0,0,0,0,0,0,0,259
+Mars 2023\Detailed Event Report 11-03-2023.csv,27312,5854,0,5855,0,1,0,0,0,0,0,883
+Mars 2023\Detailed Event Report 12-03-2023.csv,71406,15509,0,15509,0,0,0,0,0,0,0,2369
+Mars 2023\Detailed Event Report 13-03-2023.csv,71548,15662,1,15662,1,0,0,0,0,0,0,2067
+Mars 2023\Detailed Event Report 14-03-2023.csv,73076,15158,0,15158,0,0,0,0,0,0,0,2242
+Mars 2023\Detailed Event Report 15-03-2023.csv,73540,15322,3,15322,4,0,1,0,0,0,0,2200
+Mars 2023\Detailed Event Report 16-03-2023.csv,71423,15109,0,15110,1,1,1,0,0,0,0,2111
+Mars 2023\Detailed Event Report 17-03-2023.csv,13676,2782,0,2782,0,0,0,0,0,0,0,412
+Mars 2023\Detailed Event Report 18-03-2023.csv,25930,5216,1,5216,1,0,0,0,0,0,0,865
+Mars 2023\Detailed Event Report 19-03-2023.csv,69955,14755,1,14755,1,0,0,0,0,0,0,1907
+Mars 2023\Detailed Event Report 20-03-2023.csv,76364,15849,1,15849,1,0,0,0,0,0,0,2253
+Mars 2023\Detailed Event Report 21-03-2023.csv,76033,15428,2,15429,2,1,0,0,0,0,0,2174
+Mars 2023\Detailed Event Report 22-03-2023.csv,73956,15658,3,15658,3,0,0,0,0,0,0,2103
+Mars 2023\Detailed Event Report 23-03-2023.csv,58526,13155,1,13156,1,1,0,0,0,0,0,1592
+Mars 2023\Detailed Event Report 24-03-2023.csv,5508,1229,0,1229,0,0,0,0,0,0,0,164
+Mars 2023\Detailed Event Report 25-03-2023.csv,19222,4432,0,4432,0,0,0,0,0,0,0,647
+Mars 2023\Detailed Event Report 26-03-2023.csv,59888,13503,0,13503,0,0,0,0,0,0,0,1759
+Mars 2023\Detailed Event Report 27-03-2023.csv,59895,12940,0,12941,1,1,1,0,0,0,0,1872
+Mars 2023\Detailed Event Report 28-03-2023.csv,61668,13176,1,13176,1,0,0,0,0,0,0,1948
+Mars 2023\Detailed Event Report 29-03-2023.csv,60320,13066,1,13066,1,0,0,0,0,0,0,1714
+Mars 2023\Detailed Event Report 30-03-2023.csv,58904,12866,1,12866,2,0,1,0,0,0,0,1797
+Mars 2023\Detailed Event Report 31-03-2023.csv,6021,1375,0,1375,0,0,0,0,0,0,0,147
+Mars 2024\Detailed Event Report01-03-2024.csv,13510,2118,13,2118,13,0,0,0,0,0,0,474
+Mars 2024\Detailed Event Report02-03-2024.csv,27798,5464,17,5465,17,1,0,0,0,0,0,866
+Mars 2024\Detailed Event Report03-03-2024.csv,68856,14328,233,14329,233,1,0,0,0,0,0,2154
+Mars 2024\Detailed Event Report04-03-2024.csv,71527,14880,178,14880,178,0,0,0,0,0,0,2115
+Mars 2024\Detailed Event Report05-03-2024.csv,72001,15014,166,15016,166,2,0,0,0,0,0,1964
+Mars 2024\Detailed Event Report06-03-2024.csv,71910,14993,150,14994,152,1,2,0,0,0,0,2093
+Mars 2024\Detailed Event Report07-03-2024.csv,71228,14388,172,14390,172,2,0,0,0,0,0,2110
+Mars 2024\Detailed Event Report08-03-2024.csv,11743,2157,7,2157,7,0,0,0,0,0,0,367
+Mars 2024\Detailed Event Report09-03-2024.csv,29237,5788,56,5788,56,0,0,0,0,0,0,949
+Mars 2024\Detailed Event Report10-03-2024.csv,73276,14989,246,14989,248,0,2,0,0,0,0,2254
+Mars 2024\Detailed Event Report11-03-2024.csv,61776,12691,189,12691,189,0,0,0,0,0,0,1716
+Mars 2024\Detailed Event Report12-03-2024.csv,59834,12609,169,12609,169,0,0,0,0,0,0,1605
+Mars 2024\Detailed Event Report13-03-2024.csv,61601,12833,183,12833,183,0,0,0,0,0,0,1727
+Mars 2024\Detailed Event Report14-03-2024.csv,61324,12751,177,12752,177,1,0,0,0,0,0,1674
+Mars 2024\Detailed Event Report15-03-2024.csv,6969,1376,8,1376,8,0,0,0,0,0,0,259
+Mars 2024\Detailed Event Report16-03-2024.csv,20846,4483,9,4483,9,0,0,0,0,0,0,710
+Mars 2024\Detailed Event Report17-03-2024.csv,60119,12802,185,12802,186,0,1,0,0,0,0,1763
+Mars 2024\Detailed Event Report18-03-2024.csv,60806,12906,138,12906,138,0,0,0,0,0,0,1720
+Mars 2024\Detailed Event Report19-03-2024.csv,60305,12530,151,12531,154,1,3,0,0,0,0,1581
+Mars 2024\Detailed Event Report20-03-2024.csv,60339,12721,197,12722,200,1,3,0,0,0,0,1577
+Mars 2024\Detailed Event Report21-03-2024.csv,58845,12332,138,12332,138,0,0,0,0,0,0,1630
+Mars 2024\Detailed Event Report22-03-2024.csv,7349,1579,14,1579,14,0,0,0,0,0,0,185
+Mars 2024\Detailed Event Report23-03-2024.csv,24192,5349,10,5349,10,0,0,0,0,0,0,794
+Mars 2024\Detailed Event Report24-03-2024.csv,61158,13363,176,13364,177,1,1,0,0,0,0,1581
+Mars 2024\Detailed Event Report25-03-2024.csv,60142,12991,142,12991,142,0,0,0,0,0,0,1818
+Mars 2024\Detailed Event Report26-03-2024.csv,61130,12794,155,12794,155,0,0,0,0,0,0,1796
+Mars 2024\Detailed Event Report27-03-2024.csv,60535,12793,178,12794,178,1,0,0,0,0,0,1790
+Mars 2024\Detailed Event Report28-03-2024.csv,60539,12832,199,12832,202,0,3,0,0,0,0,1649
+Mars 2024\Detailed Event Report29-03-2024.csv,7134,1428,6,1428,6,0,0,0,0,0,0,185
+Mars 2024\Detailed Event Report30-03-2024.csv,21545,4685,1,4685,1,0,0,0,0,0,0,618
+septembre 2023\Detailed Event Report 01-09.csv,7004,1456,6,1456,6,0,0,0,0,0,0,154
+septembre 2023\Detailed Event Report 02-09.csv,21436,4518,11,4518,11,0,0,0,0,0,0,671
+septembre 2023\Detailed Event Report 03-09.csv,57997,12631,117,12631,117,0,0,0,0,0,0,1629
+septembre 2023\Detailed Event Report 04-09.csv,58618,13017,106,13017,106,0,0,0,0,0,0,1545
+septembre 2023\Detailed Event Report 05-09.csv,59994,13329,116,13329,116,0,0,0,0,0,0,1582
+septembre 2023\Detailed Event Report 06-09.csv,60437,13826,118,13826,118,0,0,0,0,0,0,1548
+septembre 2023\Detailed Event Report 07-09.csv,61605,13504,142,13504,142,0,0,0,0,1,0,1699
+septembre 2023\Detailed Event Report 08-09.csv,9341,1928,23,1928,23,0,0,0,0,0,0,273
+septembre 2023\Detailed Event Report 09-09.csv,25972,5712,8,5712,8,0,0,0,0,0,0,739
+septembre 2023\Detailed Event Report 10-09.csv,61110,13868,117,13868,117,0,0,0,0,0,0,1597
+septembre 2023\Detailed Event Report 11-09.csv,61365,13892,105,13892,105,0,0,0,0,0,0,1598
+septembre 2023\Detailed Event Report 12-09.csv,63439,13930,132,13930,133,0,1,0,0,0,0,1624
+septembre 2023\Detailed Event Report 13-09.csv,63080,14028,135,14028,136,0,1,0,0,0,0,1572
+septembre 2023\Detailed Event Report 14-09.csv,62538,13828,123,13829,124,1,1,0,0,0,0,1699
+septembre 2023\Detailed Event Report 15-09.csv,10090,1916,6,1916,6,0,0,0,0,0,0,229
+septembre 2023\Detailed Event Report 16-09.csv,26048,5324,15,5325,15,1,0,0,0,0,0,743
+septembre 2023\Detailed Event Report 17-09.csv,62393,13593,134,13593,134,0,0,0,0,0,0,1728
+septembre 2023\Detailed Event Report 18-09.csv,63544,14021,148,14022,148,1,0,0,0,0,0,1672
+septembre 2023\Detailed Event Report 19-09.csv,62798,14177,177,14179,177,2,0,0,0,0,0,1631
+septembre 2023\Detailed Event Report 20-09.csv,65605,14551,177,14552,177,1,0,0,0,0,0,1665
+septembre 2023\Detailed Event Report 21-09.csv,64902,14125,154,14126,154,1,0,0,0,0,0,1772
+septembre 2023\Detailed Event Report 22-09.csv,8273,1721,31,1721,31,0,0,0,0,0,0,224
+septembre 2023\Detailed Event Report 23-09.csv,25123,5458,25,5458,25,0,0,0,0,0,0,756
+septembre 2023\Detailed Event Report 24-09.csv,64605,14330,140,14331,140,1,0,0,0,0,0,1788
+septembre 2023\Detailed Event Report 25-09.csv,64946,14415,193,14415,194,0,1,0,0,0,0,1893
+septembre 2023\Detailed Event Report 26-09.csv,69685,15216,164,15216,164,0,0,0,0,0,0,2092
+septembre 2023\Detailed Event Report 27-09.csv,68968,15095,186,15095,187,0,1,0,0,0,0,1894
+septembre 2023\Detailed Event Report 28-09.csv,10256,2426,8,2427,8,1,0,0,0,0,0,316
+septembre 2023\Detailed Event Report 29-09.csv,5813,1285,14,1285,14,0,0,0,0,0,0,169
+septembre 2023\Detailed Event Report 30-09.csv,24413,5135,9,5135,9,0,0,0,0,0,0,727
